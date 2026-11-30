@@ -21,6 +21,7 @@ import io
 import json
 import os
 import sys
+import time
 import unicodedata
 import zipfile
 from pathlib import Path
@@ -168,14 +169,48 @@ def descarga(url, sesion):
     if destino.exists() and destino.suffix == ".zip":
         return destino.read_bytes()
     print(f"  descargando {url}", file=sys.stderr)
-    r = sesion.get(url, timeout=600)
-    if r.status_code == 404:
-        print("    (no existe, se omite)", file=sys.stderr)
-        return None
-    r.raise_for_status()
-    if destino.suffix == ".zip":
-        destino.write_bytes(r.content)
-    return r.content
+    if destino.suffix != ".zip":  # ATOM vivo: pequeño, no se cachea
+        for intento in range(5):
+            try:
+                r = sesion.get(url, timeout=600)
+                if r.status_code == 404:
+                    print("    (no existe, se omite)", file=sys.stderr)
+                    return None
+                r.raise_for_status()
+                return r.content
+            except requests.exceptions.RequestException as e:
+                if intento == 4:
+                    raise
+                print(f"    fallo ({e.__class__.__name__}), reintento {intento + 1}", file=sys.stderr)
+                time.sleep(10 * (intento + 1))
+    # ZIP grande: se escribe en .part y se reanuda con Range si la conexión se corta
+    parcial = destino.with_suffix(".zip.part")
+    for intento in range(10):
+        ya = parcial.stat().st_size if parcial.exists() else 0
+        cab = {"Range": f"bytes={ya}-"} if ya else {}
+        try:
+            with sesion.get(url, headers=cab, stream=True, timeout=(30, 300)) as r:
+                if r.status_code == 404:
+                    print("    (no existe, se omite)", file=sys.stderr)
+                    return None
+                if r.status_code == 416:  # ya estaba completo
+                    break
+                r.raise_for_status()
+                modo = "ab" if ya and r.status_code == 206 else "wb"
+                with open(parcial, modo) as fh:
+                    for trozo in r.iter_content(1 << 20):
+                        fh.write(trozo)
+            break
+        except requests.exceptions.RequestException as e:
+            if intento == 9:
+                raise
+            print(f"    corte ({e.__class__.__name__}), reanudando (intento {intento + 1})", file=sys.stderr)
+            time.sleep(10 * (intento + 1))
+    if not zipfile.is_zipfile(parcial):
+        parcial.unlink()
+        raise RuntimeError(f"{url}: el fichero descargado no es un ZIP válido")
+    parcial.rename(destino)
+    return destino.read_bytes()
 
 
 def procesa_zip(datos, fuente, municipio_norm, encontrados, borrados):
