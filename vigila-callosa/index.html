@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contratos del Ayuntamiento de Callosa de Segura</title>
+<style>
+  :root { --bg:#f7f6f2; --card:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#e4e2db; --acc:#1f5f8b; --warn:#b5651d; --hi:#a83232; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:28px 20px 12px; max-width:1100px; margin:auto; }
+  h1 { font-size:1.6rem; margin:0 0 4px; } h2 { font-size:1.15rem; margin:28px 0 10px; }
+  .sub { color:var(--muted); margin:0; }
+  main { max-width:1100px; margin:auto; padding:0 20px 40px; }
+  .aviso { background:#fff7e6; border:1px solid #f0d9a8; padding:10px 14px; border-radius:8px; font-size:.9rem; margin:14px 0; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .kpi b { display:block; font-size:1.4rem; } .kpi span { color:var(--muted); font-size:.85rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:4px 0; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; cursor:pointer; white-space:nowrap; }
+  td.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  tr:last-child td { border-bottom:0; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:20px; font-size:.78rem; background:#eef3f7; color:var(--acc); }
+  .tag.medio { background:#fbeee2; color:var(--warn); }
+  .filtros { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  input, select { padding:7px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  input { flex:1; min-width:200px; }
+  a { color:var(--acc); }
+  .bar { height:8px; background:var(--acc); border-radius:4px; }
+  footer { color:var(--muted); font-size:.85rem; max-width:1100px; margin:auto; padding:0 20px 30px; }
+  #error { display:none; color:var(--hi); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Contratos del Ayuntamiento de Callosa de Segura</h1>
+  <p class="sub" id="meta">Cargando datos…</p>
+</header>
+<main>
+  <p id="error">No se han podido cargar <code>datos/resumen.json</code>. Ejecuta primero <code>scraper.py</code> y <code>analizar.py</code>.</p>
+  <div class="aviso">⚠️ Las <b>señales</b> son patrones estadísticos que conviene revisar, <b>no pruebas de irregularidad</b>. Muchas tienen explicaciones legítimas. Antes de sacar conclusiones, abre el expediente oficial (enlace en cada fila).</div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Señales a revisar</h2>
+  <div class="card"><table id="t-senales"></table></div>
+
+  <h2>Quién recibe más dinero</h2>
+  <div class="card"><table id="t-ranking"></table></div>
+
+  <h2>Todos los contratos</h2>
+  <div class="filtros">
+    <input id="q" placeholder="Buscar por objeto, empresa o expediente…">
+    <select id="f-proc"><option value="">Todos los procedimientos</option></select>
+    <select id="f-anio"><option value="">Todos los años</option></select>
+  </div>
+  <div class="card"><table id="t-contratos"></table></div>
+</main>
+<footer id="pie"></footer>
+
+<script>
+const eur = v => v == null ? "—" : v.toLocaleString("es-ES", {style:"currency", currency:"EUR", maximumFractionDigits:0});
+const esc = s => (s ?? "").toString().replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const link = (txt, url) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(txt)}</a>` : esc(txt);
+
+fetch("datos/resumen.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  document.getElementById("meta").textContent =
+    `${d.n_contratos} expedientes · actualizado ${new Date(d.generado).toLocaleDateString("es-ES")} · importes sin IVA`;
+  document.getElementById("pie").innerHTML =
+    `Fuente: ${esc(d.fuente)}. Proyecto ciudadano sin ánimo de lucro, sin relación con el Ayuntamiento. Los datos pueden contener errores de origen.`;
+
+  const menores = Object.values(d.por_anio).reduce((a, x) => a + x.menores_importe, 0);
+  const top = d.ranking[0];
+  document.getElementById("kpis").innerHTML = [
+    [eur(d.importe_total), "adjudicado en total"],
+    [d.n_adjudicaciones, "adjudicaciones"],
+    [d.importe_total ? Math.round(100 * menores / d.importe_total) + " %" : "—", "del dinero va por contrato menor"],
+    [top ? Math.round(top.cuota * 100) + " %" : "—", top ? "se lo lleva " + top.nombre : "empresa principal"],
+  ].map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+  // Señales
+  const ts = document.getElementById("t-senales");
+  ts.innerHTML = "<tr><th>Señal</th><th>Detalle</th><th>Contrato / empresa</th></tr>" + (d.senales.length ? d.senales.map(s => {
+    const obj = s.fila ? link(s.fila.objeto, s.fila.enlace) + `<br><small>${esc(s.fila.adjudicatario)}</small>`
+              : esc(s.empresa) + (s.contratos ? "<br><small>" + s.contratos.map(c => link(c.expediente + " · " + eur(c.importe), c.enlace)).join("<br>") + "</small>" : "");
+    return `<tr><td><span class="tag ${s.nivel}">${esc(s.tipo)}</span></td><td>${esc(s.detalle)}</td><td>${obj}</td></tr>`;
+  }).join("") : "<tr><td colspan=3>Sin señales.</td></tr>");
+
+  // Ranking
+  const max = d.ranking[0]?.importe || 1;
+  document.getElementById("t-ranking").innerHTML = "<tr><th>Empresa</th><th>NIF</th><th>Contratos</th><th>Menores</th><th>Importe</th><th style='width:20%'></th></tr>" +
+    d.ranking.slice(0, 20).map(e => `<tr><td>${esc(e.nombre)}</td><td>${esc(e.nif)}</td><td class="n">${e.n}</td><td class="n">${e.menores}</td><td class="n">${eur(e.importe)}</td><td><div class="bar" style="width:${100*e.importe/max}%"></div></td></tr>`).join("");
+
+  // Contratos con filtros y orden
+  const filas = d.filas;
+  const fp = document.getElementById("f-proc"), fa = document.getElementById("f-anio");
+  [...new Set(filas.map(f => f.procedimiento).filter(Boolean))].sort().forEach(p => fp.add(new Option(p, p)));
+  [...new Set(filas.map(f => f.anio))].sort().reverse().forEach(a => fa.add(new Option(a, a)));
+  let orden = {k: "fecha", dir: -1};
+  const cols = [["fecha","Fecha"],["objeto","Objeto"],["adjudicatario","Adjudicatario"],["procedimiento","Procedimiento"],["ofertas_recibidas","Ofertas"],["importe_sin_iva","Importe"]];
+  function pinta() {
+    const q = document.getElementById("q").value.toLowerCase();
+    let v = filas.filter(f => (!fp.value || f.procedimiento === fp.value) && (!fa.value || f.anio === fa.value) &&
+      (!q || [f.objeto, f.adjudicatario, f.expediente].join(" ").toLowerCase().includes(q)));
+    v.sort((a, b) => ((a[orden.k] ?? "") > (b[orden.k] ?? "") ? 1 : -1) * orden.dir);
+    const t = document.getElementById("t-contratos");
+    t.innerHTML = "<tr>" + cols.map(([k, n]) => `<th data-k="${k}">${n}${orden.k === k ? (orden.dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr>" +
+      v.slice(0, 500).map(f => `<tr><td>${esc(f.fecha)}</td><td>${link(f.objeto, f.enlace)}<br><small>${esc(f.expediente)} · ${esc(f.tipo)}</small></td><td>${esc(f.adjudicatario)}</td><td>${esc(f.procedimiento)}</td><td class="n">${f.ofertas_recibidas ?? "—"}</td><td class="n">${eur(f.importe_sin_iva)}</td></tr>`).join("");
+    t.querySelectorAll("th").forEach(th => th.onclick = () => { orden = {k: th.dataset.k, dir: orden.k === th.dataset.k ? -orden.dir : -1}; pinta(); });
+  }
+  [document.getElementById("q"), fp, fa].forEach(e => e.oninput = pinta);
+  pinta();
+}).catch(() => { document.getElementById("error").style.display = "block"; document.getElementById("meta").textContent = ""; });
+</script>
+</body>
+</html>
