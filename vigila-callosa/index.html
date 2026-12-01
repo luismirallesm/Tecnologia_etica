@@ -42,6 +42,8 @@
   <p id="error">No se han podido cargar <code>datos/resumen.json</code>. Ejecuta primero <code>scraper.py</code> y <code>analizar.py</code>.</p>
   <div class="aviso">⚠️ Las <b>señales</b> son patrones estadísticos que conviene revisar, <b>no pruebas de irregularidad</b>. Muchas tienen explicaciones legítimas. Antes de sacar conclusiones, abre el expediente oficial (enlace en cada fila).</div>
 
+  <div class="aviso" id="cobertura" style="display:none"></div>
+
   <div class="kpis" id="kpis"></div>
 
   <h2>Señales a revisar</h2>
@@ -70,6 +72,8 @@ fetch("datos/resumen.json").then(r => { if (!r.ok) throw 0; return r.json(); }).
     `${d.n_contratos} expedientes · actualizado ${new Date(d.generado).toLocaleDateString("es-ES")} · importes sin IVA`;
   document.getElementById("pie").innerHTML =
     `Fuente: ${esc(d.fuente)}. Proyecto ciudadano sin ánimo de lucro, sin relación con el Ayuntamiento. Los datos pueden contener errores de origen.`;
+
+  if (d.cobertura) { const c = document.getElementById("cobertura"); c.textContent = "ℹ️ Datos parciales: " + d.cobertura; c.style.display = "block"; }
 
   const menores = Object.values(d.por_anio).reduce((a, x) => a + x.menores_importe, 0);
   const top = d.ranking[0];

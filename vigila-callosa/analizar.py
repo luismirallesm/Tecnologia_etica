@@ -5,6 +5,7 @@ Lee datos/contratos.json y genera datos/resumen.json con indicadores y señales 
 IMPORTANTE: las "señales" son patrones estadísticos, NO pruebas de irregularidad.
 Cada una debe comprobarse leyendo el expediente.
 """
+import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -28,6 +29,9 @@ def anio(r, adj):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cobertura", help="texto que explica qué periodo y fuentes cubren los datos")
+    args = ap.parse_args()
     datos = json.loads(ENTRADA.read_text(encoding="utf-8"))
     contratos = datos["contratos"]
 
@@ -122,6 +126,7 @@ def main():
         "ranking": ranking[:50],
         "senales": senales,
         "filas": filas,
+        "cobertura": args.cobertura,
         "aviso": "Las señales son patrones a revisar, no pruebas de irregularidad.",
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(filas)} filas, {len(senales)} señales -> {SALIDA}")
