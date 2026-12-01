@@ -24,6 +24,8 @@ python -m http.server                          # abre http://localhost:8000
 1. Sube la carpeta a un repositorio de GitHub, incluida la carpeta `datos/` ya generada.
 2. Ve a Settings → Pages → Deploy from branch → `main` / root.
 3. El workflow `.github/workflows/actualizar.yml` se ejecuta el día 3 de cada mes: descarga los dos últimos meses, rehace el análisis y hace commit. También puedes lanzarlo a mano desde la pestaña Actions.
+4. Para rellenar meses antiguos, lánzalo a mano (Actions → Actualizar contratos → Run workflow) indicando **Desde** y **Hasta** (por ejemplo `2026-01` y `2026-09`, o `2025` y `2025`). Cada mes de licitaciones tarda unos 6 minutos en GitHub; un año entero, más de una hora. Lo nuevo se suma a lo que ya hay.
+5. La web avisa de qué meses faltan de cada fuente (`cobertura` en `datos/contratos.json`).
 
 ## Señales que calcula
 

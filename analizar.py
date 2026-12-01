@@ -8,6 +8,7 @@ Cada una debe comprobarse leyendo el expediente.
 import argparse
 import json
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 ENTRADA = Path("datos/contratos.json")
@@ -26,6 +27,51 @@ def eur(v):
 def anio(r, adj):
     f = adj.get("fecha") or r.get("actualizado") or ""
     return f[:4] or "¿?"
+
+
+MESES = "ene feb mar abr may jun jul ago sep oct nov dic".split()
+NOMBRE_FUENTE = {"licitaciones": "Licitaciones", "menores": "Contratos menores"}
+
+
+def _mes(m):
+    return f"{MESES[int(m[5:]) - 1]} {m[:4]}"
+
+
+def _tramos(meses):
+    """['2026-01','2026-02','2026-04'] -> 'ene 2026 – feb 2026, abr 2026'"""
+    idx = sorted(int(m[:4]) * 12 + int(m[5:]) - 1 for m in meses)
+    out, ini = [], None
+    for i, v in enumerate(idx):
+        ini = v if ini is None else ini
+        if i == len(idx) - 1 or idx[i + 1] != v + 1:
+            a, b = (f"{x // 12}-{x % 12 + 1:02d}" for x in (ini, v))
+            out.append(_mes(a) if a == b else f"{_mes(a)} – {_mes(b)}")
+            ini = None
+    return ", ".join(out)
+
+
+def texto_cobertura(cob):
+    """Describe qué meses hay de cada fuente. Devuelve None si no hay huecos."""
+    if not cob:
+        return None
+    todos = sorted({m for v in cob.values() for m in v})
+    ini = todos[0]
+    fin = max(todos[-1], date.today().strftime("%Y-%m"))  # hasta hoy: lo que falte al final también cuenta
+    esperado = set()
+    a, m = int(ini[:4]), int(ini[5:])
+    while f"{a}-{m:02d}" <= fin:
+        esperado.add(f"{a}-{m:02d}")
+        a, m = (a + 1, 1) if m == 12 else (a, m + 1)
+    partes, completo = [], True
+    for f, nombre in NOMBRE_FUENTE.items():
+        meses = set(cob.get(f, []))
+        if meses >= esperado:
+            continue
+        completo = False
+        partes.append(f"{nombre}: " + (_tramos(meses) if meses else "aún sin datos") + ".")
+    if completo:
+        return None
+    return " ".join(partes) + " Los meses que faltan se irán añadiendo."
 
 
 def main():
@@ -126,7 +172,7 @@ def main():
         "ranking": ranking[:50],
         "senales": senales,
         "filas": filas,
-        "cobertura": args.cobertura,
+        "cobertura": args.cobertura or texto_cobertura(datos.get("cobertura")),
         "aviso": "Las señales son patrones a revisar, no pruebas de irregularidad.",
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(filas)} filas, {len(senales)} señales -> {SALIDA}")

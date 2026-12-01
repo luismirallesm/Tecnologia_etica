@@ -2,6 +2,17 @@
  "municipio": "Callosa de Segura",
  "generado": "2026-12-01T21:38:39",
  "fuente": "Plataforma de Contratación del Sector Público (datos abiertos, Ministerio de Hacienda)",
+ "cobertura": {
+  "licitaciones": [
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07"
+  ]
+ },
  "contratos": [
   {
    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/19949659",

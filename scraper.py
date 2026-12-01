@@ -167,7 +167,7 @@ def descarga(url, sesion):
     CACHE.mkdir(exist_ok=True)
     destino = CACHE / url.rsplit("/", 1)[-1]
     if destino.exists() and destino.suffix == ".zip":
-        return destino.read_bytes()
+        return destino
     print(f"  descargando {url}", file=sys.stderr)
     if destino.suffix != ".zip":  # ATOM vivo: pequeño, no se cachea
         for intento in range(5):
@@ -210,11 +210,12 @@ def descarga(url, sesion):
         parcial.unlink()
         raise RuntimeError(f"{url}: el fichero descargado no es un ZIP válido")
     parcial.rename(destino)
-    return destino.read_bytes()
+    return destino
 
 
 def procesa_zip(datos, fuente, municipio_norm, encontrados, borrados):
-    with zipfile.ZipFile(io.BytesIO(datos)) as z:
+    """datos: ruta al ZIP (se lee desde disco) o sus bytes."""
+    with zipfile.ZipFile(datos if isinstance(datos, Path) else io.BytesIO(datos)) as z:
         for nombre in sorted(z.namelist()):
             if nombre.endswith(".atom"):
                 parsea_atom(z.read(nombre), fuente, municipio_norm, encontrados, borrados)
@@ -237,6 +238,15 @@ def periodos(desde, hasta, hoy):
     return out
 
 
+def meses_de(clase, sufijo, hoy):
+    """Meses (AAAA-MM) que cubre un fichero: año completo, un mes o el mes en curso."""
+    if clase == "vivo":
+        return [f"{hoy.year}-{hoy.month:02d}"]
+    if len(sufijo) == 4:
+        return [f"{sufijo}-{m:02d}" for m in range(1, 13)]
+    return [f"{sufijo[:4]}-{sufijo[4:]}"]
+
+
 def lee_fecha(s, fin=False):
     partes = s.split("-")
     a = int(partes[0])
@@ -256,11 +266,14 @@ def main():
 
     municipio_norm = normaliza(args.municipio)
     encontrados, borrados = {}, set()
+    cobertura = {}  # fuente -> meses (AAAA-MM) ya procesados
 
     # Mezcla con lo que ya hubiera (actualización incremental)
     if SALIDA.exists():
-        for r in json.loads(SALIDA.read_text(encoding="utf-8"))["contratos"]:
+        previo = json.loads(SALIDA.read_text(encoding="utf-8"))
+        for r in previo["contratos"]:
             encontrados[r["id"]] = r
+        cobertura = {k: set(v) for k, v in previo.get("cobertura", {}).items()}
 
     if args.local:
         for f in args.local:
@@ -283,6 +296,7 @@ def main():
                     datos = descarga(f"{base}/{prefijo}_{sufijo}.zip", sesion)
                     if datos:
                         procesa_zip(datos, fuente, municipio_norm, encontrados, borrados)
+                        cobertura.setdefault(fuente, set()).update(meses_de(clase, sufijo, hoy))
                 else:  # mes en curso: ATOM vivo, seguimos rel=next hasta salir del mes
                     url, paginas = f"{base}/{prefijo}.atom", 0
                     inicio_mes = hoy.replace(day=1).isoformat()
@@ -296,6 +310,8 @@ def main():
                         ultimo = etree.fromstring(datos).xpath("(//*[local-name()='entry'])[last()]/*[local-name()='updated']/text()")
                         if ultimo and ultimo[0][:10] < inicio_mes:
                             break
+                    if paginas:
+                        cobertura.setdefault(fuente, set()).update(meses_de(clase, sufijo, hoy))
 
     for ref in borrados:
         encontrados.pop(ref, None)
@@ -306,6 +322,7 @@ def main():
         "municipio": args.municipio,
         "generado": dt.datetime.now().isoformat(timespec="seconds"),
         "fuente": "Plataforma de Contratación del Sector Público (datos abiertos, Ministerio de Hacienda)",
+        "cobertura": {k: sorted(v) for k, v in sorted(cobertura.items())},
         "contratos": contratos,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(contratos)} contratos guardados en {SALIDA}", file=sys.stderr)
