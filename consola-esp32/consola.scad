@@ -1,132 +1,119 @@
 // =====================================================================
-//  Consola portátil ESP32-S3 + pantalla TFT 2" (ST7789, GMT020-02)
-//  Carcasa paramétrica en dos mitades + botones impresos
+//  Consola portátil ESP32-S3 + TFT 2" GMT020-02M-7P (ST7789)
+//  Versión compacta con batería 18650 en portapilas (franja inferior)
 //
-//  Sistema de coordenadas (vista frontal):
-//    X -> derecha, Y -> arriba, Z -> profundidad (0 = cara frontal,
-//    T = cara trasera). Todas las medidas en mm.
+//  Coordenadas internas: X, Y en el plano frontal; Z = profundidad
+//  (0 = cara frontal). El módulo mx() del final deja el modelo
+//  correcto visto de frente (cruceta a la izquierda).
 //
-//  Qué exportar (cambia PIEZA y pulsa F6 + exportar STL):
-//    "frontal"  -> mitad delantera  (imprimir con la cara frontal abajo)
-//    "trasera"  -> mitad trasera    (imprimir con la cara trasera abajo)
-//    "botones"  -> cruceta + A/B + Start/Select + Menú/Opción
-//    "montaje"  -> vista de comprobación con los componentes (no imprimir)
-//    "colision" -> intersección carcasa/componentes (debe salir vacío)
+//  PIEZA:
+//    "frontal" | "trasera" | "tapa" | "botones" -> piezas para imprimir
+//    "vista" | "montaje" | "explosion"       -> vistas de comprobación
+//    "interior_trasera" | "interior_frontal"
+//    "colision"  -> intersección carcasa/componentes (debe salir vacía)
 // =====================================================================
 
 PIEZA = "montaje";
-
 $fn = 48;
 
-// ---------------- MEDIDAS GENERALES ----------------
-W        = 86;     // ancho
-H        = 140;    // alto
-T        = 26;     // grosor total
-wall     = 2.5;    // grosor paredes laterales
-front_t  = 2.0;    // grosor cara frontal
-back_t   = 2.0;    // grosor cara trasera
-split_z  = 12;     // plano de unión entre mitades
-edge_r   = 2.5;    // redondeo de aristas
-r_bl = 6; r_br = 14; r_tr = 6; r_tl = 6;  // radios de esquina (abajo-dcha grande, para la palma)
-lip_h    = 1.5;    // pestaña de encaje
-lip_t    = 1.2;
-tol      = 0.2;    // holgura general de impresión
+// ---------------- CARCASA ----------------
+W        = 84;     // ancho
+H        = 125;    // alto
+T        = 21;     // grosor del cuerpo
+T_band   = 25;     // grosor en la franja de la batería (empuñadura)
+band_len = 27;     // alto de la franja de la batería (desde abajo)
+wall     = 2.5;
+front_t  = 2.0;
+back_t   = 2.0;
+split_z  = 10;     // plano de unión
+edge_r   = 2.5;
+r_bl = 6; r_br = 6; r_tr = 6; r_tl = 6;
+lip_h = 1.5; lip_t = 1.2; tol = 0.2;
+texto = "";        // texto grabado bajo los botones (p. ej. un nombre)
+texto_size = 6;
 
-// ---------------- PANTALLA (GMT020-02) ----------------
-// MIDE TU MÓDULO Y AJUSTA ESTOS VALORES
-disp_w  = 58.0;   // largo del módulo (horizontal)
-disp_h  = 35.5;   // alto del módulo
-disp_t  = 4.5;    // grosor (cristal + PCB, sin pines)
-disp_cx = W/2;
-disp_cy = 108;
-aa_w    = 40.8;   // área visible (horizontal)
-aa_h    = 30.6;
-aa_dx   = 0;      // desplazamiento del área visible respecto al centro del módulo
-aa_dy   = 0;
-disp_wire_side = 1;  // 1 = pines a la derecha, -1 = izquierda (mirando la consola de frente)
+// ---------------- PANTALLA GMT020-02M-7P ----------------
+disp_w = 62; disp_h = 37; disp_t = 5;
+disp_cx = W/2; disp_cy = 101.5;      // módulo de y=83 a y=120
+aa_w = 40.8; aa_h = 30.6;            // área visible (estándar 2" 240x320)
+aa_dx = 0; aa_dy = 0;                // MIDE: desplazamiento del área visible
+disp_pins_side = 1;                  // lado de los pines (1 = dcha, -1 = izda, vista frontal)
 
-// ---------------- BOTONES Y PLACA PERFORADA ----------------
-sw_h      = 5.0;   // altura del pulsador 6x6 (cuerpo + vástago) MÍDELO
-cap_out   = 1.5;   // cuánto sobresale el botón de la carcasa
-flange_t  = 1.2;   // pestaña que impide que el botón se salga
-cap_clr   = 0.25;  // holgura botón-agujero (por lado)
-stem_gap  = 0.3;
-pitch     = 2.54;
-pb_x0 = 8;  pb_y0 = 14;          // esquina de la placa perforada
-pb_nx = 28; pb_ny = 26;          // agujeros de la placa (71 x 66 mm)
-pb_t  = 1.6;
-pb_z  = front_t + flange_t + stem_gap + sw_h;  // cara delantera de la placa
-
+// ---------------- BOTONES / PLACA PERFORADA ----------------
+sw_h = 6.0;                          // altura total del pulsador 6x6
+cap_out = 1.5; flange_t = 1.2; cap_clr = 0.25; stem_gap = 0.3;
+pitch = 2.54;
+pb_x0 = 8.98; pb_y0 = 25.5;          // esquina de la placa
+pb_nx = 26; pb_ny = 21;              // 26 x 21 agujeros (66 x 53,3 mm)
+pb_t = 1.6;
+pb_z = front_t + flange_t + stem_gap + sw_h;
 function g(n) = [pb_x0 + pitch/2 + n[0]*pitch, pb_y0 + pitch/2 + n[1]*pitch];
 
-dpad_n  = [5, 14];
-a_n     = [23, 16];
-b_n     = [18, 12];
-sel_n   = [10, 3];
-start_n = [16, 3];
-menu_n  = [1, 24];
-opt_n   = [26, 24];
-pb_mount_n = [[0,6],[27,6],[0,20],[27,20]];   // taladrar estos agujeros a 2,2 mm
+dpad_n = [4, 10];  a_n = [22, 12];  b_n = [17, 8];
+sel_n = [9, 2];    start_n = [15, 2];
+menu_n = [2, 19];  opt_n = [23, 19];
+pb_mount_n = [[0,5],[25,5],[0,15],[25,15]];
+dpad_arm_w = 8; dpad_len = 24; ab_d = 10;
+pill_l = 11; pill_w = 4.5; pill_rot = 25; small_d = 5;
 
-dpad_arm_w = 8;  dpad_len = 24;
-ab_d   = 10;
-pill_l = 11; pill_w = 4.5; pill_rot = 25;
-small_d = 5;
+// ---------------- COMPONENTES ----------------
+holder   = [75.5, 21, 20];   // portapilas 18650 (75x20x17 + celda que sobresale)
+holder_c = [W/2, 3.2 + 21/2];
+dk   = [69, 26, 9];  dk_p = [(W-69)/2, 86];          // DevKit sin pines; USB a la derecha (interno)
+dk_usb = [22, 4.2];
+tp   = [28, 17.5];   tp_p = [wall+0.2, 33];   // TP4056, USB-C hacia la pared izquierda (interna)
+tp_led_x = 11;
+amp  = [19, 18];     amp_p = [37, 32];
+sd   = [20, 18];     sd_p = [8, 54];
+spk_d = 28; spk_t = 5; spk_c = [65, 64];
+// interruptor KCD1-11 en el borde superior
+sw_cut = [13.2, 8.2]; sw_body_d = 9; sw_bezel = [15, 10];
+sw_x = 20; sw_z = 12.5;
 
-// ---------------- COMPONENTES INTERNOS (mitad trasera) ----------------
-batt   = [50, 34, 6];     // LiPo 603450 (1200 mAh)
-batt_c = [43, 110];
-dk     = [69, 26, 9];     // ESP32-S3-DevKitC-1 sin pines soldados
-dk_p   = [12.5, 40];      // esquina inf-izq; los USB quedan a la derecha
-dk_usb = [22, 4.2];       // hueco USB pared derecha (ancho en Y, alto en Z)
-tp     = [17.5, 28];      // TP4056 USB-C (ancho, largo)
-tp_p   = [10, wall];      // USB hacia abajo
-tp_led_y = 11;            // distancia de los LED al borde del USB
-amp    = [19, 18];        // MAX98357A
-amp_p  = [30, 8];
-spk_d  = 28; spk_t = 5;   // altavoz 28 mm
-spk_c  = [66, 22];
-sd     = [20, 18];        // módulo microSD SPI (3,3 V)
-sd_p   = [30, 69];
-swt_x  = 18;              // interruptor deslizante (borde superior)
-
-boss_pos = [[6,6],[78,8],[6,134],[80,134]];
-grips  = true;            // relieves de agarre en la parte trasera
-grip_h = 3;               // cuánto sobresalen
+boss_pos = [[5, 27.6], [W-5, 27.6], [5.5, H-5.5], [W-5.5, H-5.5]];
 boss_d = 6;
 
 // =====================================================================
-//  GEOMETRÍA BÁSICA
-// =====================================================================
 module outline2d(inset=0) {
     hull() {
-        translate([r_bl, r_bl])         circle(r=max(r_bl-inset, 0.01));
-        translate([W-r_br, r_br])       circle(r=max(r_br-inset, 0.01));
-        translate([W-r_tr, H-r_tr])     circle(r=max(r_tr-inset, 0.01));
-        translate([r_tl, H-r_tl])       circle(r=max(r_tl-inset, 0.01));
+        translate([r_bl, r_bl])     circle(r=max(r_bl-inset, 0.01));
+        translate([W-r_br, r_br])   circle(r=max(r_br-inset, 0.01));
+        translate([W-r_tr, H-r_tr]) circle(r=max(r_tr-inset, 0.01));
+        translate([r_tl, H-r_tl])   circle(r=max(r_tl-inset, 0.01));
+    }
+}
+module band2d(inset=0) {   // franja inferior (misma silueta, recortada en Y)
+    intersection() { outline2d(inset); translate([-1, -1]) square([W+2, band_len+1-inset]); }
+}
+
+module rbox(shape_h, r) {  // extrusión con aristas redondeadas
+    minkowski() {
+        translate([0,0,r]) linear_extrude(shape_h-2*r) children(0);
+        sphere(r=r, $fn=20);
     }
 }
 
 module body() {
-    minkowski() {
-        translate([0,0,edge_r]) linear_extrude(T-2*edge_r) outline2d(edge_r);
-        sphere(r=edge_r, $fn=20);
+    rbox(T, edge_r) outline2d(edge_r);
+    // empuñadura: franja más gruesa con rampa suave hacia el cuerpo
+    hull() {
+        rbox(T_band, 4) band2d(4);
+        intersection() {
+            rbox(T, edge_r) outline2d(edge_r);
+            translate([-1, -1, -1]) cube([W+2, band_len + 18, T+2]);
+        }
     }
 }
 
 module cavity() {
     translate([0,0,front_t]) linear_extrude(T-front_t-back_t) outline2d(wall);
+    translate([0,0,front_t]) linear_extrude(T_band-front_t-back_t) band2d(wall);
 }
 
-module rrect(s, r) {   // rectángulo redondeado centrado
-    offset(r) square([s[0]-2*r, s[1]-2*r], center=true);
-}
-
-module pill(l, w) { hull() { translate([-(l-w)/2,0]) circle(d=w); translate([(l-w)/2,0]) circle(d=w); } }
-
+module rrect(s, r) offset(r) square([s[0]-2*r, s[1]-2*r], center=true);
+module pill(l, w) hull() { translate([-(l-w)/2,0]) circle(d=w); translate([(l-w)/2,0]) circle(d=w); }
 module cross2d(len, w) { square([len, w], center=true); square([w, len], center=true); }
 
-// Formas 2D de los botones (sin holgura)
 module btn_shapes(extra=0) {
     translate(g(dpad_n))  offset(delta=extra) cross2d(dpad_len, dpad_arm_w);
     translate(g(a_n))     circle(d=ab_d + 2*extra);
@@ -147,19 +134,16 @@ module front_shell() {
                 intersection() { body(); translate([-1,-1,-1]) cube([W+2, H+2, split_z+1]); }
                 cavity();
             }
-            // pestaña de encaje
             translate([0,0,split_z-0.01]) linear_extrude(lip_h)
                 difference() { outline2d(wall-lip_t); outline2d(wall); }
-            // torretas de tornillo
             for (p = boss_pos) translate([p[0], p[1], front_t-0.01]) cylinder(d=boss_d, h=split_z-front_t);
-            // soportes de la placa perforada
             for (n = pb_mount_n) translate([g(n)[0], g(n)[1], front_t-0.01]) cylinder(d=5, h=pb_z-front_t);
             // marco de la pantalla
-            translate([disp_cx, disp_cy, front_t-0.01]) linear_extrude(disp_t-0.5)
+            translate([disp_cx, disp_cy, front_t-0.01]) linear_extrude(disp_t-1)
                 difference() {
                     rrect([disp_w+2*tol+2.4, disp_h+2*tol+2.4], 1);
                     square([disp_w+2*tol, disp_h+2*tol], center=true);
-                    translate([disp_wire_side*disp_w/2, 0]) square([6, 22], center=true); // salida cables
+                    translate([-disp_pins_side*disp_w/2, 0]) square([8, 24], center=true);
                 }
         }
         // ventana de la pantalla con bisel
@@ -167,26 +151,28 @@ module front_shell() {
             translate([0,0,front_t/2]) cube([aa_w+0.6, aa_h+0.6, front_t+2], center=true);
             translate([0,0,-0.5]) cube([aa_w+2.6, aa_h+2.6, 1], center=true);
         }
-        // agujeros de los botones
         translate([0,0,-1]) linear_extrude(front_t+2) btn_shapes(cap_clr);
-        // agujeros guía de tornillos
         for (p = boss_pos) translate([p[0], p[1], 4]) cylinder(d=1.7, h=split_z);
         for (n = pb_mount_n) translate([g(n)[0], g(n)[1], front_t+1]) cylinder(d=1.7, h=pb_z);
+        // texto grabado (opcional), en la franja de la batería
+        if (texto != "")
+            translate([W/2, band_len/2 - 1, -0.01]) linear_extrude(0.6)
+                mirror([1,0,0]) text(texto, size=texto_size, halign="center", valign="center",
+                                      font="Liberation Sans:style=Bold");
     }
 }
 
 // =====================================================================
 //  MITAD TRASERA
 // =====================================================================
-module wall_frame(p, s, h, open_side="") {   // marco de posicionamiento sobre la cara trasera
-    translate([p[0], p[1], T-back_t-h+0.01]) linear_extrude(h)
+module wall_frame(p, s, h, zback=T-back_t, open_side="") {
+    translate([p[0], p[1], zback-h+0.01]) linear_extrude(h)
         difference() {
             translate([-1.2-tol, -1.2-tol]) square([s[0]+2.4+2*tol, s[1]+2.4+2*tol]);
             translate([-tol, -tol]) square([s[0]+2*tol, s[1]+2*tol]);
-            if (open_side == "bottom") translate([-tol, -5]) square([s[0]+2*tol, 5]);
-            if (open_side == "right")  translate([s[0]-1, -tol]) square([5, s[1]+2*tol]);
-            // ranuras para cables
-            translate([s[0]/2-3, -5]) square([6, s[1]+10]);
+            if (open_side == "left")  translate([-5, -tol]) square([6, s[1]+2*tol]);
+            if (open_side == "right") translate([s[0]-1, -tol]) square([6, s[1]+2*tol]);
+            translate([s[0]/2-3, -5]) square([6, s[1]+10]);   // paso de cables
         }
 }
 
@@ -194,42 +180,25 @@ module back_shell() {
     difference() {
         union() {
             difference() {
-                intersection() { body(); translate([-1,-1,split_z]) cube([W+2, H+2, T]); }
+                intersection() { body(); translate([-1,-1,split_z]) cube([W+2, H+2, T-split_z]); }
                 cavity();
-                // rebaje para la pestaña
                 translate([0,0,split_z-0.01]) linear_extrude(lip_h+tol)
                     difference() { outline2d(wall-lip_t-tol); outline2d(wall); }
             }
-            // torretas
             for (p = boss_pos) translate([p[0], p[1], split_z]) cylinder(d=boss_d, h=T-back_t-split_z+0.01);
-            // batería
-            wall_frame([batt_c[0]-batt[0]/2, batt_c[1]-batt[1]/2], [batt[0], batt[1]], 4);
-            // ESP32-S3 DevKit
-            wall_frame(dk_p, [dk[0], dk[1]], 3, "right");
-            // TP4056 (montado boca abajo: el USB-C apoya en la tapa)
-            wall_frame(tp_p, [tp[0], tp[1]], 3, "bottom");
-            // amplificador
+            wall_frame(dk_p, [dk[0], dk[1]], 3, open_side="right");
+            wall_frame(tp_p, tp, 3, open_side="left");
             wall_frame(amp_p, amp, 2.5);
-            // microSD
             wall_frame(sd_p, sd, 2.5);
-            // aro del altavoz
             translate([spk_c[0], spk_c[1], T-back_t-2.5+0.01]) difference() {
                 cylinder(d=spk_d+2*tol+2.4, h=2.5);
                 translate([0,0,-1]) cylinder(d=spk_d+2*tol, h=5);
             }
-            // relieves de agarre (solo por fuera)
-            if (grips) intersection() {
-                for (gx = [13, W-13]) hull() for (gy = [45, 75])
-                    translate([gx, gy, T-1.5]) scale([1, 1, (grip_h+1.5)/7]) sphere(d=14, $fn=32);
-                translate([-1, -1, T-back_t]) cube([W+2, H+2, 10]);
-            }
-            // soporte del interruptor
-            translate([swt_x-7, H-wall-8.5, 16]) cube([14, 8.6, T-back_t-16+0.01]);
         }
-        // tornillos: paso + alojamiento de la cabeza
+        // tornillos
         for (p = boss_pos) {
             translate([p[0], p[1], split_z-1]) cylinder(d=2.4, h=T);
-            translate([p[0], p[1], 16]) cylinder(d=4.6, h=T);
+            translate([p[0], p[1], 14]) cylinder(d=4.6, h=T);
         }
         // rejilla del altavoz
         translate([spk_c[0], spk_c[1], T-back_t-1]) {
@@ -237,19 +206,35 @@ module back_shell() {
             for (ring = [[4, 6], [8, 12], [11.5, 18]], i = [0 : ring[1]-1])
                 rotate(i*360/ring[1]) translate([ring[0], 0, 0]) cylinder(d=2, h=back_t+2, $fn=16);
         }
-        // USB-C del cargador (borde inferior)
-        translate([tp_p[0]+tp[0]/2, -1, T-back_t-1.6]) rotate([-90,0,0])
-            linear_extrude(wall+2) rrect([9.6, 3.8], 1.5);
-        // ventana de los LED de carga
-        translate([tp_p[0]+tp[0]/2, tp_p[1]+tp_led_y, T-back_t-1]) linear_extrude(back_t+2) rrect([8, 2.2], 1);
-        // USB del DevKit (pared derecha, solo para reprogramar)
+        // USB-C del TP4056 (pared izquierda interna; montado boca abajo)
+        translate([-1, tp_p[1] + tp[1]/2, T-back_t-1.6]) rotate([0,90,0])
+            linear_extrude(wall+2) rrect([3.8, 9.6], 1.5);
+        // ventana LED de carga
+        translate([tp_p[0] + tp_led_x, tp_p[1] + tp[1]/2, T-back_t-1]) linear_extrude(back_t+2) rrect([2.2, 8], 1);
+        // USB del DevKit (para reprogramar)
         translate([W-wall-1, dk_p[1]+dk[1]/2, T-back_t-1.6-dk_usb[1]/2+0.3]) rotate([0,90,0])
             linear_extrude(wall+2) rrect([dk_usb[1], dk_usb[0]], 1.5);
-        // interruptor: alojamiento del cuerpo, patas y ranura del mando
-        translate([swt_x-4.5, H-wall-4.1, 15.9]) cube([9, 4.2, 3.8]);
-        translate([swt_x-3.6, H-wall-9,   15.9]) cube([7.2, 5, 2.6]);
-        translate([swt_x-2.9, H-wall-1,   16.6]) cube([5.8, wall+2, 2.4]);
     }
+}
+
+// =====================================================================
+//  TAPA DE LA EMPUÑADURA (se pega sobre la trasera, encima de la batería)
+// =====================================================================
+module grip_cap() {
+    difference() {
+        intersection() { body(); translate([-1,-1,T]) cube([W+2, H+2, T_band]); }
+        cavity();
+        for (p = boss_pos) translate([p[0], p[1], 14]) cylinder(d=4.6, h=T);  // acceso a los tornillos
+        // ventana de los LED de carga (atraviesa también la tapa)
+        translate([tp_p[0] + tp_led_x, tp_p[1] + tp[1]/2, T-1]) linear_extrude(T_band) rrect([2.2, 8], 1);
+    }
+}
+
+// El interruptor atraviesa la pared superior, que está repartida entre las
+// dos mitades: se recorta en ambas.
+module switch_cut() {
+    translate([sw_x, H - wall - 1, sw_z]) rotate([-90,0,0])
+        linear_extrude(wall + 2) square([sw_cut[0], sw_cut[1]], center=true);
 }
 
 // =====================================================================
@@ -258,24 +243,17 @@ module back_shell() {
 cap_len = cap_out + front_t + flange_t + stem_gap - 0.2;
 
 module cap_generic(flange_off=2) {
-    // children(0): forma 2D del botón
     linear_extrude(flange_t) offset(delta=flange_off) children(0);
     linear_extrude(cap_len) children(0);
-    // tetón que apoya sobre el pulsador
     translate([0,0,-stem_gap+0.1]) linear_extrude(stem_gap) offset(delta=-1) children(0);
 }
-
 module dpad() {
-    // impreso con la cara exterior hacia arriba
     linear_extrude(flange_t) offset(delta=2) cross2d(dpad_len, dpad_arm_w);
     linear_extrude(cap_len) cross2d(dpad_len, dpad_arm_w);
-    // pivote central (sale por detrás)
     translate([0,0,-(pb_z - front_t - flange_t - 0.15)])
         cylinder(d=3, h=pb_z - front_t - flange_t - 0.15 + 0.01);
 }
-
 module buttons_plate() {
-    // todos con la cara exterior sobre la cama (mejor acabado, sin soportes)
     translate([0,0,cap_len]) mirror([0,0,1]) {
         translate([20, 20, 0]) dpad();
         translate([50, 20, 0]) cap_generic() circle(d=ab_d);
@@ -288,32 +266,27 @@ module buttons_plate() {
 }
 
 // =====================================================================
-//  MODELOS DE COMPONENTES (para comprobar que todo cabe)
+//  COMPONENTES (comprobación)
 // =====================================================================
 module components() {
-    // pantalla
     color("black") translate([disp_cx-disp_w/2, disp_cy-disp_h/2, front_t]) cube([disp_w, disp_h, disp_t]);
-    // placa perforada + pulsadores
     color("tan") translate([pb_x0, pb_y0, pb_z]) cube([pb_nx*pitch, pb_ny*pitch, pb_t]);
     color("dimgray") for (n = [dpad_n+[3,0], dpad_n-[3,0], dpad_n+[0,3], dpad_n-[0,3],
                                a_n, b_n, sel_n, start_n, menu_n, opt_n])
         translate([g(n)[0]-3, g(n)[1]-3, pb_z-sw_h+1.5]) cube([6, 6, sw_h-1.5]);
-    // batería
-    color("silver") translate([batt_c[0]-batt[0]/2, batt_c[1]-batt[1]/2, T-back_t-batt[2]]) cube(batt);
-    // DevKit
+    // portapilas 18650 con la celda
+    color("silver") translate([holder_c[0]-holder[0]/2, holder_c[1]-holder[1]/2, front_t+0.1]) cube(holder);
     color("royalblue") translate([dk_p[0], dk_p[1], T-back_t-dk[2]]) cube(dk);
-    // TP4056
-    color("navy") translate([tp_p[0], tp_p[1], T-back_t-5]) cube([tp[0], tp[1], 5]);
-    // amplificador
+    color("navy") translate([tp_p[0], tp_p[1], T-back_t-5.5]) cube([tp[0], tp[1], 5.5]);
     color("purple") translate([amp_p[0], amp_p[1], T-back_t-3]) cube([amp[0], amp[1], 3]);
-    // microSD
     color("green") translate([sd_p[0], sd_p[1], T-back_t-3.5]) cube([sd[0], sd[1], 3.5]);
-    // altavoz
     color("gold") translate([spk_c[0], spk_c[1], T-back_t-spk_t]) cylinder(d=spk_d, h=spk_t);
-    // interruptor
-    color("red") translate([swt_x-4.3, H-wall-3.9, 16]) cube([8.6, 3.9, 3.5]);
+    // interruptor: cuerpo dentro, marco fuera
+    color("red") {
+        translate([sw_x, H-wall-sw_body_d/2+0.01, sw_z]) cube([13, sw_body_d, 8], center=true);
+        translate([sw_x, H+1, sw_z]) cube([sw_bezel[0], 2, sw_bezel[1]], center=true);
+    }
 }
-
 module buttons_in_place() {
     color("crimson") {
         translate([g(dpad_n)[0], g(dpad_n)[1], front_t+flange_t]) mirror([0,0,1]) dpad();
@@ -323,44 +296,40 @@ module buttons_in_place() {
     }
 }
 
+module front_final() difference() { front_shell(); switch_cut(); }
+module back_final()  difference() { back_shell();  switch_cut(); }
+
 // =====================================================================
-//  SALIDA
-// =====================================================================
-// El modelo se diseña "mirando desde dentro"; esta simetría lo deja
-// correcto visto desde delante (cruceta a la izquierda, A/B a la derecha).
 module mx() translate([W,0,0]) mirror([1,0,0]) children();
 
-mx() { if (PIEZA == "frontal") {
-    front_shell();
-} else if (PIEZA == "trasera") {
-    // girada para imprimir con la cara trasera sobre la cama
-    translate([0, H, T]) rotate([180,0,0]) back_shell();
-} else if (PIEZA == "botones") {
-    buttons_plate();
-} else if (PIEZA == "colision") {
-    intersection() { union() { front_shell(); back_shell(); } components(); }
-} else if (PIEZA == "vista") {
-    color("gainsboro") front_shell();
-    color("gainsboro") back_shell();
-    color("black") translate([disp_cx-disp_w/2, disp_cy-disp_h/2, front_t]) cube([disp_w, disp_h, disp_t]);
-    buttons_in_place();
-} else if (PIEZA == "interior_trasera") {
-    color("lightsteelblue") back_shell();
-    components();
-} else if (PIEZA == "interior_frontal") {
-    color("gainsboro") front_shell();
-    buttons_in_place();
-    color("black") translate([disp_cx-disp_w/2, disp_cy-disp_h/2, front_t]) cube([disp_w, disp_h, disp_t]);
-    color("tan", 0.8) translate([pb_x0, pb_y0, pb_z]) cube([pb_nx*pitch, pb_ny*pitch, pb_t]);
-} else if (PIEZA == "explosion") {
-    color("whitesmoke") front_shell();
-    components();
-    buttons_in_place();
-    translate([0,0,25]) color("lightsteelblue", 0.9) back_shell();
-} else {
-    color("whitesmoke", 0.35) front_shell();
-    color("lightsteelblue", 0.35) back_shell();
-    components();
-    buttons_in_place();
-}
+mx() {
+    if (PIEZA == "frontal") front_final();
+    else if (PIEZA == "trasera") translate([0, H, T_band]) rotate([180,0,0]) back_final();
+    else if (PIEZA == "botones") buttons_plate();
+    else if (PIEZA == "tapa") translate([0,0,-T]) grip_cap();
+    else if (PIEZA == "colision") intersection() { union() { front_final(); back_final(); grip_cap(); } components(); }
+    else if (PIEZA == "colision_botones") intersection() { buttons_in_place(); union() { front_final(); components(); } }
+    else if (PIEZA == "vista") {
+        color("gainsboro") front_final(); color("gainsboro") back_final(); color("gainsboro") grip_cap();
+        color("black") translate([disp_cx-disp_w/2, disp_cy-disp_h/2, front_t]) cube([disp_w, disp_h, disp_t]);
+        color("red") translate([sw_x, H+1, sw_z]) cube([sw_bezel[0], 2, sw_bezel[1]], center=true);
+        buttons_in_place();
+    }
+    else if (PIEZA == "interior_trasera") { color("lightsteelblue") back_final(); color("lightsteelblue") grip_cap(); components(); }
+    else if (PIEZA == "interior_frontal") {
+        color("gainsboro") front_final(); buttons_in_place();
+        color("black") translate([disp_cx-disp_w/2, disp_cy-disp_h/2, front_t]) cube([disp_w, disp_h, disp_t]);
+        color("silver") translate([holder_c[0]-holder[0]/2, holder_c[1]-holder[1]/2, front_t+0.1]) cube(holder);
+        color("tan", 0.8) translate([pb_x0, pb_y0, pb_z]) cube([pb_nx*pitch, pb_ny*pitch, pb_t]);
+    }
+    else if (PIEZA == "explosion") {
+        color("whitesmoke") front_final(); components(); buttons_in_place();
+        translate([0,0,30]) color("lightsteelblue") back_final();
+        translate([0,0,45]) color("steelblue") grip_cap();
+    }
+    else {
+        color("whitesmoke", 0.35) front_final(); color("lightsteelblue", 0.35) back_final();
+        color("steelblue", 0.35) grip_cap();
+        components(); buttons_in_place();
+    }
 }
