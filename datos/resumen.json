@@ -1,10 +1,10 @@
 {
  "municipio": "Callosa de Segura",
- "generado": "2026-12-01T21:38:39",
+ "generado": "2026-12-02T00:47:38",
  "fuente": "Plataforma de Contratación del Sector Público (datos abiertos, Ministerio de Hacienda)",
- "n_contratos": 28,
- "n_adjudicaciones": 23,
- "importe_total": 1119784.57,
+ "n_contratos": 64,
+ "n_adjudicaciones": 53,
+ "importe_total": 2196493.76,
  "por_anio": {
   "2023": {
    "n": 2,
@@ -13,32 +13,48 @@
    "menores_importe": 0.0
   },
   "2024": {
-   "n": 4,
-   "importe": 303437.28,
+   "n": 7,
+   "importe": 378626.28,
    "menores_n": 0,
    "menores_importe": 0.0
   },
   "2025": {
-   "n": 1,
-   "importe": 53660.25,
-   "menores_n": 0,
-   "menores_importe": 0.0
+   "n": 11,
+   "importe": 315149.97,
+   "menores_n": 8,
+   "menores_importe": 59698.75
   },
   "2026": {
-   "n": 16,
-   "importe": 714236.0599999999,
-   "menores_n": 0,
-   "menores_importe": 0.0
+   "n": 33,
+   "importe": 1454266.5299999998,
+   "menores_n": 14,
+   "menores_importe": 154536.55
   }
  },
  "ranking": [
+  {
+   "nif": "A95758389",
+   "nombre": "IBERDROLA CLIENTES, S.A.U.",
+   "n": 1,
+   "importe": 469169.74,
+   "menores": 0,
+   "cuota": 0.2136
+  },
+  {
+   "nif": "B13861000",
+   "nombre": "MISTRAL 3000, S.L.",
+   "n": 2,
+   "importe": 250465.44,
+   "menores": 0,
+   "cuota": 0.114
+  },
   {
    "nif": "B73822215",
    "nombre": "RECURSOS ENERGETICOS DEL SURESTE S.L.",
    "n": 2,
    "importe": 242819.40000000002,
    "menores": 0,
-   "cuota": 0.2168
+   "cuota": 0.1105
   },
   {
    "nif": "A12363529",
@@ -46,23 +62,23 @@
    "n": 1,
    "importe": 148800.0,
    "menores": 0,
-   "cuota": 0.1329
+   "cuota": 0.0677
   },
   {
    "nif": "B41632332",
    "nombre": "BL ESPAÑA SOFTWARE, S.L.U.",
-   "n": 1,
-   "importe": 129000.0,
-   "menores": 0,
-   "cuota": 0.1152
+   "n": 2,
+   "importe": 139750.0,
+   "menores": 1,
+   "cuota": 0.0636
   },
   {
-   "nif": "B13861000",
-   "nombre": "MISTRAL 3000, S.L.",
+   "nif": "B53251278",
+   "nombre": "P.S.G. SERVICIOS, RECUPERACIÓN Y RECICLAJE S.L.",
    "n": 1,
-   "importe": 67874.47,
+   "importe": 115649.18,
    "menores": 0,
-   "cuota": 0.0606
+   "cuota": 0.0527
   },
   {
    "nif": "B44701001",
@@ -70,7 +86,7 @@
    "n": 2,
    "importe": 65862.59,
    "menores": 0,
-   "cuota": 0.0588
+   "cuota": 0.03
   },
   {
    "nif": "B03476702",
@@ -78,7 +94,7 @@
    "n": 1,
    "importe": 61880.0,
    "menores": 0,
-   "cuota": 0.0553
+   "cuota": 0.0282
   },
   {
    "nif": "B42684704",
@@ -86,7 +102,7 @@
    "n": 1,
    "importe": 53660.25,
    "menores": 0,
-   "cuota": 0.0479
+   "cuota": 0.0244
   },
   {
    "nif": "G03106903",
@@ -94,7 +110,7 @@
    "n": 1,
    "importe": 50940.0,
    "menores": 0,
-   "cuota": 0.0455
+   "cuota": 0.0232
   },
   {
    "nif": "B54165907",
@@ -102,7 +118,31 @@
    "n": 1,
    "importe": 44560.0,
    "menores": 0,
-   "cuota": 0.0398
+   "cuota": 0.0203
+  },
+  {
+   "nif": "B53036059",
+   "nombre": "PIROTECNIA FERRÁNDEZ, S.L.",
+   "n": 1,
+   "importe": 36647.2,
+   "menores": 0,
+   "cuota": 0.0167
+  },
+  {
+   "nif": "B44754059",
+   "nombre": "Contelogic S.L.",
+   "n": 3,
+   "importe": 33785.0,
+   "menores": 2,
+   "cuota": 0.0154
+  },
+  {
+   "nif": "B87166435",
+   "nombre": "Cox Energía Comercializadora España, S.L.U.",
+   "n": 1,
+   "importe": 31900.0,
+   "menores": 1,
+   "cuota": 0.0145
   },
   {
    "nif": "B85950533",
@@ -110,7 +150,7 @@
    "n": 1,
    "importe": 31884.0,
    "menores": 0,
-   "cuota": 0.0285
+   "cuota": 0.0145
   },
   {
    "nif": "G54284567",
@@ -118,7 +158,15 @@
    "n": 1,
    "importe": 31404.96,
    "menores": 0,
-   "cuota": 0.028
+   "cuota": 0.0143
+  },
+  {
+   "nif": "B53213294",
+   "nombre": "Suministros Industriales Callosa, S.L.",
+   "n": 3,
+   "importe": 30004.25,
+   "menores": 3,
+   "cuota": 0.0137
   },
   {
    "nif": "***5545**",
@@ -126,7 +174,7 @@
    "n": 1,
    "importe": 30000.0,
    "menores": 0,
-   "cuota": 0.0268
+   "cuota": 0.0137
   },
   {
    "nif": "A42004598",
@@ -134,7 +182,7 @@
    "n": 1,
    "importe": 30000.0,
    "menores": 0,
-   "cuota": 0.0268
+   "cuota": 0.0137
   },
   {
    "nif": "B54394598",
@@ -142,7 +190,7 @@
    "n": 1,
    "importe": 25980.0,
    "menores": 0,
-   "cuota": 0.0232
+   "cuota": 0.0118
   },
   {
    "nif": "A03063963",
@@ -150,7 +198,31 @@
    "n": 1,
    "importe": 25840.0,
    "menores": 0,
-   "cuota": 0.0231
+   "cuota": 0.0118
+  },
+  {
+   "nif": "B53167664",
+   "nombre": "Tizor Hormigones y Asfaltos S.L.",
+   "n": 1,
+   "importe": 20090.0,
+   "menores": 1,
+   "cuota": 0.0091
+  },
+  {
+   "nif": "***4217**",
+   "nombre": "Juan Navarro Muñoz",
+   "n": 1,
+   "importe": 19200.0,
+   "menores": 0,
+   "cuota": 0.0087
+  },
+  {
+   "nif": "74003453X",
+   "nombre": "74003453X",
+   "n": 1,
+   "importe": 18541.8,
+   "menores": 0,
+   "cuota": 0.0084
   },
   {
    "nif": "Q1518001A",
@@ -158,7 +230,7 @@
    "n": 1,
    "importe": 18000.0,
    "menores": 0,
-   "cuota": 0.0161
+   "cuota": 0.0082
   },
   {
    "nif": "B54908207",
@@ -166,7 +238,7 @@
    "n": 1,
    "importe": 17340.0,
    "menores": 0,
-   "cuota": 0.0155
+   "cuota": 0.0079
   },
   {
    "nif": "W0072130H",
@@ -174,7 +246,7 @@
    "n": 1,
    "importe": 17046.02,
    "menores": 0,
-   "cuota": 0.0152
+   "cuota": 0.0078
   },
   {
    "nif": "A83052407",
@@ -182,7 +254,55 @@
    "n": 1,
    "importe": 16057.88,
    "menores": 0,
-   "cuota": 0.0143
+   "cuota": 0.0073
+  },
+  {
+   "nif": "B46699864",
+   "nombre": "Ascensores Pertor, S.L.",
+   "n": 1,
+   "importe": 14989.0,
+   "menores": 1,
+   "cuota": 0.0068
+  },
+  {
+   "nif": "B03066966",
+   "nombre": "La Melillense, S.L.",
+   "n": 1,
+   "importe": 14850.0,
+   "menores": 1,
+   "cuota": 0.0068
+  },
+  {
+   "nif": "B75701045",
+   "nombre": "Carmo Constructora, S.L.",
+   "n": 1,
+   "importe": 13600.0,
+   "menores": 1,
+   "cuota": 0.0062
+  },
+  {
+   "nif": "***0318**",
+   "nombre": "Abraham Fernández Murcia",
+   "n": 1,
+   "importe": 10346.28,
+   "menores": 1,
+   "cuota": 0.0047
+  },
+  {
+   "nif": "B54336227",
+   "nombre": "JMRE Nuevas Tecnologías S.L.",
+   "n": 1,
+   "importe": 9540.0,
+   "menores": 1,
+   "cuota": 0.0043
+  },
+  {
+   "nif": "B22746135",
+   "nombre": "Grupo Subervic Multiservicios, S.L.",
+   "n": 1,
+   "importe": 8440.0,
+   "menores": 1,
+   "cuota": 0.0038
   },
   {
    "nif": "***0714**",
@@ -190,7 +310,63 @@
    "n": 1,
    "importe": 8160.0,
    "menores": 0,
-   "cuota": 0.0073
+   "cuota": 0.0037
+  },
+  {
+   "nif": "G54605647",
+   "nombre": "Fundación Museo Didáctico Interactivo de Ciencias de la Vega Baja del Segura de la Comunidad Valenciana",
+   "n": 1,
+   "importe": 6125.0,
+   "menores": 1,
+   "cuota": 0.0028
+  },
+  {
+   "nif": "***1089**",
+   "nombre": "Ramiro Segundo García Pamies",
+   "n": 1,
+   "importe": 5998.57,
+   "menores": 1,
+   "cuota": 0.0027
+  },
+  {
+   "nif": "***0329**",
+   "nombre": "Vicente Francisco Juan Canales",
+   "n": 1,
+   "importe": 5311.2,
+   "menores": 1,
+   "cuota": 0.0024
+  },
+  {
+   "nif": "***1990**",
+   "nombre": "Carmelo Palau Navarrete",
+   "n": 1,
+   "importe": 4600.0,
+   "menores": 1,
+   "cuota": 0.0021
+  },
+  {
+   "nif": "B53135695",
+   "nombre": "River Suministros para la Industria Alimentaria, S.L.",
+   "n": 1,
+   "importe": 4500.0,
+   "menores": 1,
+   "cuota": 0.002
+  },
+  {
+   "nif": "**.*19.50*-*",
+   "nombre": "Víctor Alfonso Royo Llort",
+   "n": 1,
+   "importe": 4116.0,
+   "menores": 1,
+   "cuota": 0.0019
+  },
+  {
+   "nif": "Q0363005J",
+   "nombre": "Ilustre Colegio de Procuradores de Alicante",
+   "n": 1,
+   "importe": 3000.0,
+   "menores": 1,
+   "cuota": 0.0014
   },
   {
    "nif": "B98756232",
@@ -198,10 +374,163 @@
    "n": 1,
    "importe": 2675.0,
    "menores": 0,
-   "cuota": 0.0024
+   "cuota": 0.0012
+  },
+  {
+   "nif": "B03948320",
+   "nombre": "Electrónica Manu S.L.U.",
+   "n": 1,
+   "importe": 2290.0,
+   "menores": 1,
+   "cuota": 0.001
+  },
+  {
+   "nif": "***1627**",
+   "nombre": "Antonio Miguel Rodríguez Pérez",
+   "n": 1,
+   "importe": 675.0,
+   "menores": 0,
+   "cuota": 0.0003
   }
  ],
  "senales": [
+  {
+   "tipo": "Menor cerca del límite",
+   "nivel": "bajo",
+   "fila": {
+    "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20685946",
+    "expediente": "12383/2026",
+    "objeto": "Servicio de transporte de viajeros en autobús, Callosa de Segura.",
+    "tipo": "Servicios",
+    "procedimiento": "Contrato menor",
+    "estado": "Resuelta",
+    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aNm8fHZVxN7kY6rls5tG9A%3D%3D",
+    "fuente": "menores",
+    "lote": null,
+    "adjudicatario": "La Melillense, S.L.",
+    "nif_adjudicatario": "B03066966",
+    "importe_sin_iva": 14850.0,
+    "importe_con_iva": 16335.0,
+    "fecha": "2026-08-19",
+    "ofertas_recibidas": 1.0,
+    "anio": "2026"
+   },
+   "detalle": "14.850,00 € de un máximo de 15.000,00 € (servicios)"
+  },
+  {
+   "tipo": "Menor cerca del límite",
+   "nivel": "bajo",
+   "fila": {
+    "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20686207",
+    "expediente": "11042/2026",
+    "objeto": "Contrato menor para la reparación de los ascensores municipales según resultado inspección OCA.",
+    "tipo": "Servicios",
+    "procedimiento": "Contrato menor",
+    "estado": "Resuelta",
+    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FdW65UDmglB%2BF6L2uCfUWg%3D%3D",
+    "fuente": "menores",
+    "lote": null,
+    "adjudicatario": "Ascensores Pertor, S.L.",
+    "nif_adjudicatario": "B46699864",
+    "importe_sin_iva": 14989.0,
+    "importe_con_iva": 18136.69,
+    "fecha": "2026-07-16",
+    "ofertas_recibidas": 1.0,
+    "anio": "2026"
+   },
+   "detalle": "14.989,00 € de un máximo de 15.000,00 € (servicios)"
+  },
+  {
+   "tipo": "Menor cerca del límite",
+   "nivel": "bajo",
+   "fila": {
+    "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20652641",
+    "expediente": "12518/2026",
+    "objeto": "Creación de abrevaderos en la zona de la Pilarica y la Cueva Ahumada.",
+    "tipo": "Servicios",
+    "procedimiento": "Contrato menor",
+    "estado": "Resuelta",
+    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Mpv0jf53prI4NavIWzMcHA%3D%3D",
+    "fuente": "menores",
+    "lote": null,
+    "adjudicatario": "Carmo Constructora, S.L.",
+    "nif_adjudicatario": "B75701045",
+    "importe_sin_iva": 13600.0,
+    "importe_con_iva": 16456.0,
+    "fecha": "2026-09-22",
+    "ofertas_recibidas": 3.0,
+    "anio": "2026"
+   },
+   "detalle": "13.600,00 € de un máximo de 15.000,00 € (servicios)"
+  },
+  {
+   "tipo": "Menores repetidos a la misma empresa",
+   "nivel": "medio",
+   "empresa": "Suministros Industriales Callosa, S.L.",
+   "nif": "B53213294",
+   "anio": "2026",
+   "detalle": "2 contratos menores de suministros en 2026 que suman 22.026,50 € (límite individual 15.000,00 €)",
+   "contratos": [
+    {
+     "expediente": "10216/2026",
+     "objeto": "Suministro e instalación de ocho unidades de climatización en los colegios públicos de la localidad.",
+     "importe": 13484.0,
+     "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QA8gy5IJDRhq1DdmE7eaXg%3D%3D"
+    },
+    {
+     "expediente": "3721/2026",
+     "objeto": "Contrato menor para la adquisición de 150 papeleras.",
+     "importe": 8542.5,
+     "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eEXY9jbJ5dF4zIRvjBVCSw%3D%3D"
+    }
+   ]
+  },
+  {
+   "tipo": "Una sola oferta",
+   "nivel": "medio",
+   "fila": {
+    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20365583",
+    "expediente": "9009/2026",
+    "objeto": "Servicio de recogida en punto habilitado por el Ayuntamiento de enseres y otros residuos no peligrosos y peligrosos para su traslado y gestión en plantas de valorización, tratamiento o eliminación autorizadas.",
+    "tipo": "Servicios",
+    "procedimiento": "Abierto",
+    "estado": "Resuelta",
+    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Zj40SZni55WdkQsA7ROvsg%3D%3D",
+    "fuente": "licitaciones",
+    "lote": null,
+    "adjudicatario": "P.S.G. SERVICIOS, RECUPERACIÓN Y RECICLAJE S.L.",
+    "nif_adjudicatario": "B53251278",
+    "importe_sin_iva": 115649.18,
+    "importe_con_iva": 126395.77,
+    "fecha": "2026-10-28",
+    "ofertas_recibidas": 1.0,
+    "anio": "2026"
+   },
+   "detalle": "Solo se presentó 1 empresa (Abierto)"
+  },
+  {
+   "tipo": "Una sola oferta",
+   "nivel": "medio",
+   "fila": {
+    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20067961",
+    "expediente": "2204/2026",
+    "objeto": "Autorización demanial con destino a la ocupación temporal del domino público para la instalación de sillas en los itinerarios de los desfiles de las fiestas patronales y de Moros y Cristianos anualidad 2026 en la ciudad de Callosa de Segura.",
+    "tipo": "Patrimonial",
+    "procedimiento": "Otros",
+    "estado": "Resuelta",
+    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gqpCVKXZhYTi0Kd8%2Brcp6w%3D%3D",
+    "fuente": "licitaciones",
+    "lote": null,
+    "adjudicatario": "Antonio Miguel Rodríguez Pérez",
+    "nif_adjudicatario": "***1627**",
+    "importe_sin_iva": 675.0,
+    "importe_con_iva": 675.0,
+    "fecha": "2026-08-06",
+    "ofertas_recibidas": 1.0,
+    "anio": "2026"
+   },
+   "detalle": "Solo se presentó 1 empresa (Otros)"
+  },
   {
    "tipo": "Una sola oferta",
    "nivel": "medio",
@@ -527,12 +856,474 @@
   {
    "tipo": "Concentración en una empresa",
    "nivel": "medio",
-   "empresa": "RECURSOS ENERGETICOS DEL SURESTE S.L.",
-   "nif": "B73822215",
-   "detalle": "22% del importe adjudicado del periodo"
+   "empresa": "IBERDROLA CLIENTES, S.A.U.",
+   "nif": "A95758389",
+   "detalle": "21% del importe adjudicado del periodo"
   }
  ],
  "filas": [
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20572120",
+   "expediente": "13856/2026",
+   "objeto": "Servicio de transporte público urbano regular en el municipio de Callosa de Segura",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto",
+   "estado": "Pendiente de adjudicación",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XOiK9OfVkrXI8aL3PRS10Q%3D%3D",
+   "fuente": "licitaciones",
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20657297",
+   "expediente": "14938/2026",
+   "objeto": "Explotación de la cantina - bar del polideportivo - C/. Conquistador Pizarro - de Callosa de Segura.",
+   "tipo": "Concesión de servicios",
+   "procedimiento": "Abierto",
+   "estado": "Pendiente de adjudicación",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=bgtK%2BHXTxGaLAncw3qdZkA%3D%3D",
+   "fuente": "licitaciones",
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009010",
+   "expediente": "16753/2026",
+   "objeto": "Suministro, en régimen de arrendamiento sin opción de compra, de equipos multifunción de impresión, copia y escaneo y de una solución software de gestión e impresión segura, con mantenimiento integral, con destino a los servicios municipales del ayuntamiento de Callosa de Segura.",
+   "tipo": "Suministros",
+   "procedimiento": "Abierto simplificado",
+   "estado": "En plazo",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=2YT%2Fbgy8Kl87u6%2B%2FR7DUoA%3D%3D",
+   "fuente": "licitaciones",
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20365583",
+   "expediente": "9009/2026",
+   "objeto": "Servicio de recogida en punto habilitado por el Ayuntamiento de enseres y otros residuos no peligrosos y peligrosos para su traslado y gestión en plantas de valorización, tratamiento o eliminación autorizadas.",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Zj40SZni55WdkQsA7ROvsg%3D%3D",
+   "fuente": "licitaciones",
+   "lote": null,
+   "adjudicatario": "P.S.G. SERVICIOS, RECUPERACIÓN Y RECICLAJE S.L.",
+   "nif_adjudicatario": "B53251278",
+   "importe_sin_iva": 115649.18,
+   "importe_con_iva": 126395.77,
+   "fecha": "2026-10-28",
+   "ofertas_recibidas": 1.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20365453",
+   "expediente": "3809/2026",
+   "objeto": "Servicio de limpieza de los colegios públicos de educación infantil y primaria de Callosa de Segura",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto",
+   "estado": "Pendiente de adjudicación",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WWqgJT5syJQzjChw4z%2FXvw%3D%3D",
+   "fuente": "licitaciones",
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20934305",
+   "expediente": "15986/2026",
+   "objeto": "Contrato basado en el Acuerdo Marco para la prestación del servicio de mediación de riesgos y seguros por la Central de Contratación de la FEMP (LOTE 4)",
+   "tipo": "Privado",
+   "procedimiento": "Abierto",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=53hsdEJ7do0%2FbjW6njtWLw%3D%3D",
+   "fuente": "licitaciones",
+   "lote": null,
+   "adjudicatario": "AON IBERIA CORREDURIA DE SEGUROS Y REASEGUROS SAU",
+   "nif_adjudicatario": "A28109247",
+   "importe_sin_iva": 0.0,
+   "importe_con_iva": 0.0,
+   "fecha": "2026-11-04",
+   "ofertas_recibidas": 1.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/17541099",
+   "expediente": "4882/2025",
+   "objeto": "Trabajos de asistencia técnica, asesoramiento y emisión de informes en el ámbito de la ingeniería en los diferentes departamentos municipales del Ayuntamiento de Callosa de Segura.",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CXODGT4kTGy5HQrHoP3G5A%3D%3D",
+   "fuente": "licitaciones",
+   "lote": null,
+   "adjudicatario": "Juan Navarro Muñoz",
+   "nif_adjudicatario": "***4217**",
+   "importe_sin_iva": 19200.0,
+   "importe_con_iva": 23232.0,
+   "fecha": "2025-10-21",
+   "ofertas_recibidas": 2.0,
+   "anio": "2025"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/17493674",
+   "expediente": "6193/2025",
+   "objeto": "Obras contenidas en el Proyecto de sustitución de la losa estructural sobre acequia mayor y el rediseño del Paseo Tierno Galván (Plan + Cerca 2023).",
+   "tipo": "Obras",
+   "procedimiento": "Abierto simplificado",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dxKT5pb44f6FQ%2FlhRK79lA%3D%3D",
+   "fuente": "licitaciones",
+   "lote": null,
+   "adjudicatario": "MISTRAL 3000, S.L.",
+   "nif_adjudicatario": "B13861000",
+   "importe_sin_iva": 182590.97,
+   "importe_con_iva": 220935.07,
+   "fecha": "2025-08-12",
+   "ofertas_recibidas": 2.0,
+   "anio": "2025"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20906432",
+   "expediente": "15752/2026",
+   "objeto": "Suministro de vestuario laboral, calzado, equipos de protección individual y complementos de uniformidad con destino al personal de las brigadas municipales, de la policía local y de otros servicios del Ayuntamiento de Callosa de Segura.",
+   "tipo": "Suministros",
+   "procedimiento": "Abierto",
+   "estado": "En plazo",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lQLcpyjnGcl%2FR5QFTlaM4A%3D%3D",
+   "fuente": "licitaciones",
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/14022536",
+   "expediente": "14642/2023",
+   "objeto": "Gestión educativa del Aula de la Naturaleza, sensibilización ambiental, atención a visitantes, consultoría y gestión ambiental para el Ayuntamiento de Callosa de Segura.",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto simplificado",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FV5XgmVkfNeP66GS%2BONYvQ%3D%3D",
+   "fuente": "licitaciones",
+   "lote": null,
+   "adjudicatario": "74003453X",
+   "nif_adjudicatario": "74003453X",
+   "importe_sin_iva": 18541.8,
+   "importe_con_iva": 22435.56,
+   "fecha": "2024-02-14",
+   "ofertas_recibidas": 3.0,
+   "anio": "2024"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20657620",
+   "expediente": "13541/2026",
+   "objeto": "Servicio de asistencia técnica de apoyo a la Intervención Municipal del Ayuntamiento de Callosa de Segura en materia económico - financiera, presupuestaria y contable.",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto simplificado",
+   "estado": "Pendiente de adjudicación",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=yTxbycwmiDo%2FbjW6njtWLw%3D%3D",
+   "fuente": "licitaciones",
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20702146",
+   "expediente": "14355/2026",
+   "objeto": "Adquisición de sistema videovigilancia para Museo del Cáñamo.",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9UgFWi2IGRg36J9Lctlsuw%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Ramiro Segundo García Pamies",
+   "nif_adjudicatario": "***1089**",
+   "importe_sin_iva": 5998.57,
+   "importe_con_iva": 7258.27,
+   "fecha": "2026-10-02",
+   "ofertas_recibidas": 3.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20702247",
+   "expediente": "12689/2026",
+   "objeto": "Adquisición de estanterías y mesa para biblioteca y almacén del Museo Arqueológico Municipal.",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aZZhJGjs%2Fd4aF6cS8TCh%2FA%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Vicente Francisco Juan Canales",
+   "nif_adjudicatario": "***0329**",
+   "importe_sin_iva": 5311.2,
+   "importe_con_iva": 6426.55,
+   "fecha": "2026-09-15",
+   "ofertas_recibidas": 3.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20685946",
+   "expediente": "12383/2026",
+   "objeto": "Servicio de transporte de viajeros en autobús, Callosa de Segura.",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aNm8fHZVxN7kY6rls5tG9A%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "La Melillense, S.L.",
+   "nif_adjudicatario": "B03066966",
+   "importe_sin_iva": 14850.0,
+   "importe_con_iva": 16335.0,
+   "fecha": "2026-08-19",
+   "ofertas_recibidas": 1.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20686207",
+   "expediente": "11042/2026",
+   "objeto": "Contrato menor para la reparación de los ascensores municipales según resultado inspección OCA.",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FdW65UDmglB%2BF6L2uCfUWg%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Ascensores Pertor, S.L.",
+   "nif_adjudicatario": "B46699864",
+   "importe_sin_iva": 14989.0,
+   "importe_con_iva": 18136.69,
+   "fecha": "2026-07-16",
+   "ofertas_recibidas": 1.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20668135",
+   "expediente": "12510/2026",
+   "objeto": "Servicio de Cuidado Profesional mediante Apoyo y Refuerzo Educativo. Etapa ESO.",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=TQusks86JCMUqXM96WStVA%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Abraham Fernández Murcia",
+   "nif_adjudicatario": "***0318**",
+   "importe_sin_iva": 10346.28,
+   "importe_con_iva": 12519.0,
+   "fecha": "2026-09-15",
+   "ofertas_recibidas": 3.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20652641",
+   "expediente": "12518/2026",
+   "objeto": "Creación de abrevaderos en la zona de la Pilarica y la Cueva Ahumada.",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Mpv0jf53prI4NavIWzMcHA%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Carmo Constructora, S.L.",
+   "nif_adjudicatario": "B75701045",
+   "importe_sin_iva": 13600.0,
+   "importe_con_iva": 16456.0,
+   "fecha": "2026-09-22",
+   "ofertas_recibidas": 3.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20608820",
+   "expediente": "12503/2026",
+   "objeto": "Ampliación de instalación fotovoltaica del Mercado de Abastos.",
+   "tipo": "Obras",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vuymWRjhsfNrhBlEHQFSKA%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Cox Energía Comercializadora España, S.L.U.",
+   "nif_adjudicatario": "B87166435",
+   "importe_sin_iva": 31900.0,
+   "importe_con_iva": 38599.0,
+   "fecha": "2026-09-25",
+   "ofertas_recibidas": 3.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20586253",
+   "expediente": "12823/2026",
+   "objeto": "Contrato basado en Acuerdo Marco de Suministro de energía eléctrica con garantía de origen 100 por 100 renovable a gestionar por la Central de Contratación de la Diputación Provincial de Alicante 2026-2028.",
+   "tipo": "Suministros",
+   "procedimiento": "Abierto",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=EhaDFaGDrKDL1rX3q%2FMAPA%3D%3D",
+   "fuente": "licitaciones",
+   "lote": null,
+   "adjudicatario": "IBERDROLA CLIENTES, S.A.U.",
+   "nif_adjudicatario": "A95758389",
+   "importe_sin_iva": 469169.74,
+   "importe_con_iva": 567695.38,
+   "fecha": "2026-09-26",
+   "ofertas_recibidas": 2.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/15206066",
+   "expediente": "7755/2024",
+   "objeto": "Suministro (adquisición) de contenedores de RSU y para la recogida selectiva a instalar en el término municipal de Callosa de Segura.",
+   "tipo": "Suministros",
+   "procedimiento": "Abierto simplificado",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jizxCsx1c5mqb7rCcv76BA%3D%3D",
+   "fuente": "licitaciones",
+   "lote": "1",
+   "adjudicatario": "Contelogic Sociedad Limitada",
+   "nif_adjudicatario": "B44754059",
+   "importe_sin_iva": 20000.0,
+   "importe_con_iva": 24200.0,
+   "fecha": "2024-09-24",
+   "ofertas_recibidas": 3.0,
+   "anio": "2024"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/15206066",
+   "expediente": "7755/2024",
+   "objeto": "Suministro (adquisición) de contenedores de RSU y para la recogida selectiva a instalar en el término municipal de Callosa de Segura.",
+   "tipo": "Suministros",
+   "procedimiento": "Abierto simplificado",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jizxCsx1c5mqb7rCcv76BA%3D%3D",
+   "fuente": "licitaciones",
+   "lote": "2",
+   "adjudicatario": null,
+   "nif_adjudicatario": null,
+   "importe_sin_iva": null,
+   "importe_con_iva": null,
+   "fecha": "2024-09-24",
+   "ofertas_recibidas": 0.0,
+   "anio": "2024"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20534259",
+   "expediente": "4304/2026",
+   "objeto": "Soporte técnico, mantenimiento correctivo, evolutivo y, en su caso, adaptativo de las aplicaciones informáticas destinadas a la gestión del personal.",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Ea0PbpILRrW9Hd5zqvq9cg%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "BL España Software S.L.U.",
+   "nif_adjudicatario": "B41632332",
+   "importe_sin_iva": 10750.0,
+   "importe_con_iva": 13007.5,
+   "fecha": "2026-04-10",
+   "ofertas_recibidas": 1.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20367059",
+   "expediente": "10368/2026",
+   "objeto": "Suministro e instalación de un equipo de frío industrial destinado a la cámara de residuos del Mercado de Abastos.",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=PogHf%2Bf7N2d%2FP7lJ7Fu0SA%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Carmelo Palau Navarrete",
+   "nif_adjudicatario": "***1990**",
+   "importe_sin_iva": 4600.0,
+   "importe_con_iva": 5566.0,
+   "fecha": "2026-06-23",
+   "ofertas_recibidas": 3.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20326189",
+   "expediente": "11693/2026",
+   "objeto": "Contrato menor para la adquisición de vitrina refrigerada expositora de uso común para el Mercado de Abastos.",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Ztt0kpnsD4CExvMJXBMHHQ%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "River Suministros para la Industria Alimentaria, S.L.",
+   "nif_adjudicatario": "B53135695",
+   "importe_sin_iva": 4500.0,
+   "importe_con_iva": 5445.0,
+   "fecha": "2026-08-04",
+   "ofertas_recibidas": 3.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20321126",
+   "expediente": "7852/2026",
+   "objeto": "Mantenimiento hardware de los servidores del ayuntamiento.",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vXsN8CnAD5nmnwcj%2BxbdTg%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "JMRE Nuevas Tecnologías S.L.",
+   "nif_adjudicatario": "B54336227",
+   "importe_sin_iva": 9540.0,
+   "importe_con_iva": 11543.4,
+   "fecha": "2026-06-19",
+   "ofertas_recibidas": 3.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/15674067",
+   "expediente": "7347/2024",
+   "objeto": "Suministro de fuegos artificiales (material pirotécnico) y servicio de montaje, disparo y desmontaje de espectáculos pirotécnicos en actos festivos del municipio de Callosa de Segura.",
+   "tipo": "Suministros",
+   "procedimiento": "Abierto simplificado",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Qn6KWAnkDNU%2B1TMyIiZmzw%3D%3D",
+   "fuente": "licitaciones",
+   "lote": null,
+   "adjudicatario": "PIROTECNIA FERRÁNDEZ, S.L.",
+   "nif_adjudicatario": "B53036059",
+   "importe_sin_iva": 36647.2,
+   "importe_con_iva": 44343.11,
+   "fecha": "2024-11-12",
+   "ofertas_recibidas": 3.0,
+   "anio": "2024"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20067961",
+   "expediente": "2204/2026",
+   "objeto": "Autorización demanial con destino a la ocupación temporal del domino público para la instalación de sillas en los itinerarios de los desfiles de las fiestas patronales y de Moros y Cristianos anualidad 2026 en la ciudad de Callosa de Segura.",
+   "tipo": "Patrimonial",
+   "procedimiento": "Otros",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gqpCVKXZhYTi0Kd8%2Brcp6w%3D%3D",
+   "fuente": "licitaciones",
+   "lote": null,
+   "adjudicatario": "Antonio Miguel Rodríguez Pérez",
+   "nif_adjudicatario": "***1627**",
+   "importe_sin_iva": 675.0,
+   "importe_con_iva": 675.0,
+   "fecha": "2026-08-06",
+   "ofertas_recibidas": 1.0,
+   "anio": "2026"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20124744",
+   "expediente": "10216/2026",
+   "objeto": "Suministro e instalación de ocho unidades de climatización en los colegios públicos de la localidad.",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QA8gy5IJDRhq1DdmE7eaXg%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Suministros Industriales Callosa, S.L.",
+   "nif_adjudicatario": "B53213294",
+   "importe_sin_iva": 13484.0,
+   "importe_con_iva": 16315.64,
+   "fecha": "2026-06-23",
+   "ofertas_recibidas": 3.0,
+   "anio": "2026"
+  },
   {
    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/19949659",
    "expediente": "4250/2026",
@@ -552,6 +1343,24 @@
    "anio": "2026"
   },
   {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20125486",
+   "expediente": "3721/2026",
+   "objeto": "Contrato menor para la adquisición de 150 papeleras.",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eEXY9jbJ5dF4zIRvjBVCSw%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Suministros Industriales Callosa, S.L.",
+   "nif_adjudicatario": "B53213294",
+   "importe_sin_iva": 8542.5,
+   "importe_con_iva": 10336.43,
+   "fecha": "2026-05-07",
+   "ofertas_recibidas": 4.0,
+   "anio": "2026"
+  },
+  {
    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/19806754",
    "expediente": "6130/2026",
    "objeto": "Suministro, en régimen de alquiler, sin opción de compra, de cabinas sanitarias portátiles, incluyendo su transporte, instalación y retirada, mantenimiento, limpieza, operaciones de carga, descarga y extracción, así como el traslado de los residuos a instalación autorizada para su tratamiento.",
@@ -567,17 +1376,6 @@
    "importe_con_iva": 20981.4,
    "fecha": "2026-07-15",
    "ofertas_recibidas": 2.0,
-   "anio": "2026"
-  },
-  {
-   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20067961",
-   "expediente": "2204/2026",
-   "objeto": "Autorización demanial con destino a la ocupación temporal del domino público para la instalación de sillas en los itinerarios de los desfiles de las fiestas patronales y de Moros y Cristianos anualidad 2026 en la ciudad de Callosa de Segura.",
-   "tipo": "Patrimonial",
-   "procedimiento": "Otros",
-   "estado": "En plazo",
-   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gqpCVKXZhYTi0Kd8%2Brcp6w%3D%3D",
-   "fuente": "licitaciones",
    "anio": "2026"
   },
   {
@@ -905,6 +1703,24 @@
    "anio": "2026"
   },
   {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/19400329",
+   "expediente": "2939/2026",
+   "objeto": "Servicio realización talleres actividades extraescolares.",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=wNsLxKspRHQtm4eBPtV6eQ%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Fundación Museo Didáctico Interactivo de Ciencias de la Vega Baja del Segura de la Comunidad Valenciana",
+   "nif_adjudicatario": "G54605647",
+   "importe_sin_iva": 6125.0,
+   "importe_con_iva": 6125.0,
+   "fecha": "2026-03-31",
+   "ofertas_recibidas": 1.0,
+   "anio": "2026"
+  },
+  {
    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/12491590",
    "expediente": "721/2023",
    "objeto": "Servicios de recogida, transporte y mantenimiento de animales de compañía en el término municipal de Callosa de Segura.",
@@ -995,6 +1811,42 @@
    "anio": "2026"
   },
   {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/19083807",
+   "expediente": "16045/2025",
+   "objeto": "Realización de dos campañas de información, difusión y sensibilización sobre la recogida separada de biorresiduos, así como seguimiento del proyecto, una dirigida a la población y otra dirigida a los grandes generadores, en el marco del Plan de Recuperación, Transformación y Resiliencia, financiado por la Unión Europea - Next GenerationEU.",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Wj5sVXkf5bNrSd8H4b2soA%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Víctor Alfonso Royo Llort",
+   "nif_adjudicatario": "**.*19.50*-*",
+   "importe_sin_iva": 4116.0,
+   "importe_con_iva": 4980.36,
+   "fecha": "2025-12-23",
+   "ofertas_recibidas": 1.0,
+   "anio": "2025"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/19084031",
+   "expediente": "16024/2025",
+   "objeto": "Adquisición de bolsas compostables para la recogida separada de la fracción orgánica generada en el término municipal de Callosa de Segura, en el marco del Plan de Recuperación, Transformación y Resiliencia (PRTR), financiado por la Unión Europea-NextGenerationEU.",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=LoJmxuxzzMVWhbmkna2nXQ%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Contelogic S.L.",
+   "nif_adjudicatario": "B44754059",
+   "importe_sin_iva": 4127.0,
+   "importe_con_iva": 4993.67,
+   "fecha": "2025-12-22",
+   "ofertas_recibidas": 1.0,
+   "anio": "2025"
+  },
+  {
    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/18320281",
    "expediente": "13166/2025",
    "objeto": "Suministro de material para señalización vial, placas de vados y placas identificativas de calles en el término municipal de Callosa de Segura.",
@@ -1047,8 +1899,116 @@
    "fecha": "2025-12-09",
    "ofertas_recibidas": 3.0,
    "anio": "2025"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18799813",
+   "expediente": "10709/2025",
+   "objeto": "Adquisición de cinco bombas de achique de agua.",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jWAdAn09N5Tmnwcj%2BxbdTg%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Suministros Industriales Callosa, S.L.",
+   "nif_adjudicatario": "B53213294",
+   "importe_sin_iva": 7977.75,
+   "importe_con_iva": 9653.08,
+   "fecha": "2025-09-25",
+   "ofertas_recibidas": 3.0,
+   "anio": "2025"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18799916",
+   "expediente": "7483/2025",
+   "objeto": "Ejecución de las obras contenidas en el \"Proyecto reducido de rehabilitación del firme de calle Pio XI, Paseo San Roque, calle Estación Ferrocarril (tramo final) y calle Enrique Tierno Galván (tramo final)\" Plan +CERCA 2023.",
+   "tipo": "Obras",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zRmGNCu%2F2KdrSd8H4b2soA%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Tizor Hormigones y Asfaltos S.L.",
+   "nif_adjudicatario": "B53167664",
+   "importe_sin_iva": 20090.0,
+   "importe_con_iva": 24308.9,
+   "fecha": "2025-10-01",
+   "ofertas_recibidas": 3.0,
+   "anio": "2025"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18800146",
+   "expediente": "14902/2025",
+   "objeto": "Adquisición de 100 contenedores (marrones) para la recogida de biorresiduos, para la separación de residuos generados en el término municipal de Callosa de Segura en el marco del Plan de Recuperación, Transformación y Resiliencia (PPTR), financiado por la Unión Europea-Next Generation UE",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=G8%2FRQzS2tknVGIpKDxgsAQ%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Contelogic S.L.",
+   "nif_adjudicatario": "B44754059",
+   "importe_sin_iva": 9658.0,
+   "importe_con_iva": 11686.18,
+   "fecha": "2025-12-12",
+   "ofertas_recibidas": 3.0,
+   "anio": "2025"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18800323",
+   "expediente": "15593/2025",
+   "objeto": "Obras adecuación aula CEIP \"Primo de Rivera\"",
+   "tipo": "Obras",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=q028rtX4%2FOVVYjgxA4nMUw%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Grupo Subervic Multiservicios, S.L.",
+   "nif_adjudicatario": "B22746135",
+   "importe_sin_iva": 8440.0,
+   "importe_con_iva": 10212.4,
+   "fecha": "2025-12-12",
+   "ofertas_recibidas": 3.0,
+   "anio": "2025"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18800405",
+   "expediente": "14006/2025",
+   "objeto": "Adquisición e instalación de un aparato de aire acondicionado para el espacio donde se presta el Servicio de Mediación de Proximidad (MEDIAPROP)",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ez0UhHqv2tS5HQrHoP3G5A%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Electrónica Manu S.L.U.",
+   "nif_adjudicatario": "B03948320",
+   "importe_sin_iva": 2290.0,
+   "importe_con_iva": 2770.9,
+   "fecha": "2025-11-18",
+   "ofertas_recibidas": 1.0,
+   "anio": "2025"
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18800506",
+   "expediente": "10900/2025",
+   "objeto": "Servicios de Mediación de Proximidad en la localidad de Callosa de Segura (MEDIAPROP) 2025",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "estado": "Resuelta",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=D1vdzlPAjyAXhk1FZxEyvw%3D%3D",
+   "fuente": "menores",
+   "lote": null,
+   "adjudicatario": "Ilustre Colegio de Procuradores de Alicante",
+   "nif_adjudicatario": "Q0363005J",
+   "importe_sin_iva": 3000.0,
+   "importe_con_iva": 3630.0,
+   "fecha": "2025-09-29",
+   "ofertas_recibidas": 3.0,
+   "anio": "2025"
   }
  ],
- "cobertura": "Licitaciones: ene 2026 – jul 2026. Contratos menores: aún sin datos. Los meses que faltan se irán añadiendo.",
+ "cobertura": null,
  "aviso": "Las señales son patrones a revisar, no pruebas de irregularidad."
 }

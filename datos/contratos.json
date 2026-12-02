@@ -1,6 +1,6 @@
 {
  "municipio": "Callosa de Segura",
- "generado": "2026-12-01T21:38:39",
+ "generado": "2026-12-02T00:47:38",
  "fuente": "Plataforma de Contratación del Sector Público (datos abiertos, Ministerio de Hacienda)",
  "cobertura": {
   "licitaciones": [
@@ -10,10 +10,1012 @@
    "2026-04",
    "2026-05",
    "2026-06",
-   "2026-07"
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
+  ],
+  "menores": [
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12"
   ]
  },
  "contratos": [
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20572120",
+   "actualizado": "2026-11-30T14:10:55.535+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XOiK9OfVkrXI8aL3PRS10Q%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "13856/2026",
+   "objeto": "Servicio de transporte público urbano regular en el municipio de Callosa de Segura",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Pendiente de adjudicación",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto",
+   "presupuesto_sin_iva": 158400.0,
+   "valor_estimado": 316800.0,
+   "cpv": [
+    "60112000",
+    "60130000"
+   ],
+   "adjudicaciones": []
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20657297",
+   "actualizado": "2026-11-30T14:03:13.157+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=bgtK%2BHXTxGaLAncw3qdZkA%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "14938/2026",
+   "objeto": "Explotación de la cantina - bar del polideportivo - C/. Conquistador Pizarro - de Callosa de Segura.",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Pendiente de adjudicación",
+   "tipo": "Concesión de servicios",
+   "procedimiento": "Abierto",
+   "presupuesto_sin_iva": 1800.0,
+   "valor_estimado": 429732.0,
+   "cpv": [
+    "55410000",
+    "55330000"
+   ],
+   "adjudicaciones": []
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009010",
+   "actualizado": "2026-11-25T11:29:50.713+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=2YT%2Fbgy8Kl87u6%2B%2FR7DUoA%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "16753/2026",
+   "objeto": "Suministro, en régimen de arrendamiento sin opción de compra, de equipos multifunción de impresión, copia y escaneo y de una solución software de gestión e impresión segura, con mantenimiento integral, con destino a los servicios municipales del ayuntamiento de Callosa de Segura.",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "En plazo",
+   "tipo": "Suministros",
+   "procedimiento": "Abierto simplificado",
+   "presupuesto_sin_iva": 85448.0,
+   "valor_estimado": 98311.2,
+   "cpv": [
+    "30120000",
+    "50313200",
+    "79800000"
+   ],
+   "adjudicaciones": []
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20365583",
+   "actualizado": "2026-11-24T09:59:06.586+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Zj40SZni55WdkQsA7ROvsg%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "9009/2026",
+   "objeto": "Servicio de recogida en punto habilitado por el Ayuntamiento de enseres y otros residuos no peligrosos y peligrosos para su traslado y gestión en plantas de valorización, tratamiento o eliminación autorizadas.",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto",
+   "presupuesto_sin_iva": 115649.18,
+   "valor_estimado": 462596.72,
+   "cpv": [
+    "90500000",
+    "90512000",
+    "90511000",
+    "90513000"
+   ],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "P.S.G. SERVICIOS, RECUPERACIÓN Y RECICLAJE S.L.",
+     "nif_adjudicatario": "B53251278",
+     "importe_sin_iva": 115649.18,
+     "importe_con_iva": 126395.77,
+     "fecha": "2026-10-28",
+     "ofertas_recibidas": 1.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20365453",
+   "actualizado": "2026-11-20T14:32:55.894+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=WWqgJT5syJQzjChw4z%2FXvw%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "3809/2026",
+   "objeto": "Servicio de limpieza de los colegios públicos de educación infantil y primaria de Callosa de Segura",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Pendiente de adjudicación",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto",
+   "presupuesto_sin_iva": 1521236.64,
+   "valor_estimado": 1521236.64,
+   "cpv": [
+    "90919300",
+    "90911200"
+   ],
+   "adjudicaciones": []
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20934305",
+   "actualizado": "2026-11-17T18:26:31.646+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=53hsdEJ7do0%2FbjW6njtWLw%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "15986/2026",
+   "objeto": "Contrato basado en el Acuerdo Marco para la prestación del servicio de mediación de riesgos y seguros por la Central de Contratación de la FEMP (LOTE 4)",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Privado",
+   "procedimiento": "Abierto",
+   "presupuesto_sin_iva": 0.0,
+   "valor_estimado": 1514.72,
+   "cpv": [
+    "66518100"
+   ],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "AON IBERIA CORREDURIA DE SEGUROS Y REASEGUROS SAU",
+     "nif_adjudicatario": "A28109247",
+     "importe_sin_iva": 0.0,
+     "importe_con_iva": 0.0,
+     "fecha": "2026-11-04",
+     "ofertas_recibidas": 1.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/17541099",
+   "actualizado": "2026-11-17T12:45:08.201+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CXODGT4kTGy5HQrHoP3G5A%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "4882/2025",
+   "objeto": "Trabajos de asistencia técnica, asesoramiento y emisión de informes en el ámbito de la ingeniería en los diferentes departamentos municipales del Ayuntamiento de Callosa de Segura.",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto",
+   "presupuesto_sin_iva": 25200.0,
+   "valor_estimado": 100800.0,
+   "cpv": [
+    "71318000",
+    "71356200"
+   ],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Juan Navarro Muñoz",
+     "nif_adjudicatario": "***4217**",
+     "importe_sin_iva": 19200.0,
+     "importe_con_iva": 23232.0,
+     "fecha": "2025-10-21",
+     "ofertas_recibidas": 2.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/17493674",
+   "actualizado": "2026-11-17T09:22:36.448+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dxKT5pb44f6FQ%2FlhRK79lA%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "6193/2025",
+   "objeto": "Obras contenidas en el Proyecto de sustitución de la losa estructural sobre acequia mayor y el rediseño del Paseo Tierno Galván (Plan + Cerca 2023).",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Obras",
+   "procedimiento": "Abierto simplificado",
+   "presupuesto_sin_iva": 184640.48,
+   "valor_estimado": 184640.48,
+   "cpv": [
+    "45247111",
+    "45233252",
+    "45247000",
+    "45233330",
+    "45233340"
+   ],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "MISTRAL 3000, S.L.",
+     "nif_adjudicatario": "B13861000",
+     "importe_sin_iva": 182590.97,
+     "importe_con_iva": 220935.07,
+     "fecha": "2025-08-12",
+     "ofertas_recibidas": 2.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20906432",
+   "actualizado": "2026-11-13T10:49:24.081+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lQLcpyjnGcl%2FR5QFTlaM4A%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "15752/2026",
+   "objeto": "Suministro de vestuario laboral, calzado, equipos de protección individual y complementos de uniformidad con destino al personal de las brigadas municipales, de la policía local y de otros servicios del Ayuntamiento de Callosa de Segura.",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "En plazo",
+   "tipo": "Suministros",
+   "procedimiento": "Abierto",
+   "presupuesto_sin_iva": 234560.0,
+   "valor_estimado": 469120.0,
+   "cpv": [
+    "18100000",
+    "35811200",
+    "18143000",
+    "18000000",
+    "18830000"
+   ],
+   "adjudicaciones": []
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/14022536",
+   "actualizado": "2026-11-13T08:06:33.913+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FV5XgmVkfNeP66GS%2BONYvQ%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "14642/2023",
+   "objeto": "Gestión educativa del Aula de la Naturaleza, sensibilización ambiental, atención a visitantes, consultoría y gestión ambiental para el Ayuntamiento de Callosa de Segura.",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto simplificado",
+   "presupuesto_sin_iva": 22307.4,
+   "valor_estimado": 44614.8,
+   "cpv": [
+    "80540000",
+    "90700000",
+    "90710000"
+   ],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "74003453X",
+     "nif_adjudicatario": "74003453X",
+     "importe_sin_iva": 18541.8,
+     "importe_con_iva": 22435.56,
+     "fecha": "2024-02-14",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20657620",
+   "actualizado": "2026-11-12T07:55:45.137+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=yTxbycwmiDo%2FbjW6njtWLw%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "13541/2026",
+   "objeto": "Servicio de asistencia técnica de apoyo a la Intervención Municipal del Ayuntamiento de Callosa de Segura en materia económico - financiera, presupuestaria y contable.",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Pendiente de adjudicación",
+   "tipo": "Servicios",
+   "procedimiento": "Abierto simplificado",
+   "presupuesto_sin_iva": 29520.0,
+   "valor_estimado": 59040.0,
+   "cpv": [
+    "79412000",
+    "79200000",
+    "79211100"
+   ],
+   "adjudicaciones": []
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20702146",
+   "actualizado": "2026-10-15T13:07:51.101+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=9UgFWi2IGRg36J9Lctlsuw%3D%3D",
+   "fuente": "menores",
+   "expediente": "14355/2026",
+   "objeto": "Adquisición de sistema videovigilancia para Museo del Cáñamo.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 5998.57,
+   "valor_estimado": 5998.57,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Ramiro Segundo García Pamies",
+     "nif_adjudicatario": "***1089**",
+     "importe_sin_iva": 5998.57,
+     "importe_con_iva": 7258.27,
+     "fecha": "2026-10-02",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20702247",
+   "actualizado": "2026-10-15T12:34:41.259+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aZZhJGjs%2Fd4aF6cS8TCh%2FA%3D%3D",
+   "fuente": "menores",
+   "expediente": "12689/2026",
+   "objeto": "Adquisición de estanterías y mesa para biblioteca y almacén del Museo Arqueológico Municipal.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 5311.2,
+   "valor_estimado": 5311.2,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Vicente Francisco Juan Canales",
+     "nif_adjudicatario": "***0329**",
+     "importe_sin_iva": 5311.2,
+     "importe_con_iva": 6426.55,
+     "fecha": "2026-09-15",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20685946",
+   "actualizado": "2026-10-13T13:25:23.017+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aNm8fHZVxN7kY6rls5tG9A%3D%3D",
+   "fuente": "menores",
+   "expediente": "12383/2026",
+   "objeto": "Servicio de transporte de viajeros en autobús, Callosa de Segura.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 14850.0,
+   "valor_estimado": 14850.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "La Melillense, S.L.",
+     "nif_adjudicatario": "B03066966",
+     "importe_sin_iva": 14850.0,
+     "importe_con_iva": 16335.0,
+     "fecha": "2026-08-19",
+     "ofertas_recibidas": 1.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20686207",
+   "actualizado": "2026-10-13T12:26:11.936+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=FdW65UDmglB%2BF6L2uCfUWg%3D%3D",
+   "fuente": "menores",
+   "expediente": "11042/2026",
+   "objeto": "Contrato menor para la reparación de los ascensores municipales según resultado inspección OCA.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 14989.0,
+   "valor_estimado": 14989.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Ascensores Pertor, S.L.",
+     "nif_adjudicatario": "B46699864",
+     "importe_sin_iva": 14989.0,
+     "importe_con_iva": 18136.69,
+     "fecha": "2026-07-16",
+     "ofertas_recibidas": 1.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20668135",
+   "actualizado": "2026-10-08T09:28:05.127+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=TQusks86JCMUqXM96WStVA%3D%3D",
+   "fuente": "menores",
+   "expediente": "12510/2026",
+   "objeto": "Servicio de Cuidado Profesional mediante Apoyo y Refuerzo Educativo. Etapa ESO.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 10346.28,
+   "valor_estimado": 10346.28,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Abraham Fernández Murcia",
+     "nif_adjudicatario": "***0318**",
+     "importe_sin_iva": 10346.28,
+     "importe_con_iva": 12519.0,
+     "fecha": "2026-09-15",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20652641",
+   "actualizado": "2026-10-07T09:24:04.829+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Mpv0jf53prI4NavIWzMcHA%3D%3D",
+   "fuente": "menores",
+   "expediente": "12518/2026",
+   "objeto": "Creación de abrevaderos en la zona de la Pilarica y la Cueva Ahumada.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 13600.0,
+   "valor_estimado": 13600.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Carmo Constructora, S.L.",
+     "nif_adjudicatario": "B75701045",
+     "importe_sin_iva": 13600.0,
+     "importe_con_iva": 16456.0,
+     "fecha": "2026-09-22",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20608820",
+   "actualizado": "2026-10-01T09:19:51.706+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vuymWRjhsfNrhBlEHQFSKA%3D%3D",
+   "fuente": "menores",
+   "expediente": "12503/2026",
+   "objeto": "Ampliación de instalación fotovoltaica del Mercado de Abastos.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Obras",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 31900.0,
+   "valor_estimado": 31900.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Cox Energía Comercializadora España, S.L.U.",
+     "nif_adjudicatario": "B87166435",
+     "importe_sin_iva": 31900.0,
+     "importe_con_iva": 38599.0,
+     "fecha": "2026-09-25",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20586253",
+   "actualizado": "2026-09-30T07:42:05.085+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=EhaDFaGDrKDL1rX3q%2FMAPA%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "12823/2026",
+   "objeto": "Contrato basado en Acuerdo Marco de Suministro de energía eléctrica con garantía de origen 100 por 100 renovable a gestionar por la Central de Contratación de la Diputación Provincial de Alicante 2026-2028.",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Abierto",
+   "presupuesto_sin_iva": 469169.74,
+   "valor_estimado": 469169.74,
+   "cpv": [
+    "09310000"
+   ],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "IBERDROLA CLIENTES, S.A.U.",
+     "nif_adjudicatario": "A95758389",
+     "importe_sin_iva": 469169.74,
+     "importe_con_iva": 567695.38,
+     "fecha": "2026-09-26",
+     "ofertas_recibidas": 2.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/15206066",
+   "actualizado": "2026-09-18T09:17:55.666+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jizxCsx1c5mqb7rCcv76BA%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "7755/2024",
+   "objeto": "Suministro (adquisición) de contenedores de RSU y para la recogida selectiva a instalar en el término municipal de Callosa de Segura.",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Abierto simplificado",
+   "presupuesto_sin_iva": 28000.0,
+   "valor_estimado": 58800.0,
+   "cpv": [
+    "34928480",
+    "44613800",
+    "44613700",
+    "34928480",
+    "44613800",
+    "44613700",
+    "34928480",
+    "44613700",
+    "44613800"
+   ],
+   "adjudicaciones": [
+    {
+     "lote": "1",
+     "adjudicatario": "Contelogic Sociedad Limitada",
+     "nif_adjudicatario": "B44754059",
+     "importe_sin_iva": 20000.0,
+     "importe_con_iva": 24200.0,
+     "fecha": "2024-09-24",
+     "ofertas_recibidas": 3.0
+    },
+    {
+     "lote": "2",
+     "adjudicatario": null,
+     "nif_adjudicatario": null,
+     "importe_sin_iva": null,
+     "importe_con_iva": null,
+     "fecha": "2024-09-24",
+     "ofertas_recibidas": 0.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20534259",
+   "actualizado": "2026-09-03T09:17:54.639+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Ea0PbpILRrW9Hd5zqvq9cg%3D%3D",
+   "fuente": "menores",
+   "expediente": "4304/2026",
+   "objeto": "Soporte técnico, mantenimiento correctivo, evolutivo y, en su caso, adaptativo de las aplicaciones informáticas destinadas a la gestión del personal.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 10750.0,
+   "valor_estimado": 10750.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "BL España Software S.L.U.",
+     "nif_adjudicatario": "B41632332",
+     "importe_sin_iva": 10750.0,
+     "importe_con_iva": 13007.5,
+     "fecha": "2026-04-10",
+     "ofertas_recibidas": 1.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20367059",
+   "actualizado": "2026-09-02T09:45:07.664+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=PogHf%2Bf7N2d%2FP7lJ7Fu0SA%3D%3D",
+   "fuente": "menores",
+   "expediente": "10368/2026",
+   "objeto": "Suministro e instalación de un equipo de frío industrial destinado a la cámara de residuos del Mercado de Abastos.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 4600.0,
+   "valor_estimado": 4600.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Carmelo Palau Navarrete",
+     "nif_adjudicatario": "***1990**",
+     "importe_sin_iva": 4600.0,
+     "importe_con_iva": 5566.0,
+     "fecha": "2026-06-23",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20326189",
+   "actualizado": "2026-08-20T08:48:49.433+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Ztt0kpnsD4CExvMJXBMHHQ%3D%3D",
+   "fuente": "menores",
+   "expediente": "11693/2026",
+   "objeto": "Contrato menor para la adquisición de vitrina refrigerada expositora de uso común para el Mercado de Abastos.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 4500.0,
+   "valor_estimado": 4500.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "River Suministros para la Industria Alimentaria, S.L.",
+     "nif_adjudicatario": "B53135695",
+     "importe_sin_iva": 4500.0,
+     "importe_con_iva": 5445.0,
+     "fecha": "2026-08-04",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20321126",
+   "actualizado": "2026-08-19T09:53:18.501+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=vXsN8CnAD5nmnwcj%2BxbdTg%3D%3D",
+   "fuente": "menores",
+   "expediente": "7852/2026",
+   "objeto": "Mantenimiento hardware de los servidores del ayuntamiento.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 9540.0,
+   "valor_estimado": 9540.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "JMRE Nuevas Tecnologías S.L.",
+     "nif_adjudicatario": "B54336227",
+     "importe_sin_iva": 9540.0,
+     "importe_con_iva": 11543.4,
+     "fecha": "2026-06-19",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/15674067",
+   "actualizado": "2026-08-12T16:59:27.414+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Qn6KWAnkDNU%2B1TMyIiZmzw%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "7347/2024",
+   "objeto": "Suministro de fuegos artificiales (material pirotécnico) y servicio de montaje, disparo y desmontaje de espectáculos pirotécnicos en actos festivos del municipio de Callosa de Segura.",
+   "organo": "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Junta de Gobierno del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Abierto simplificado",
+   "presupuesto_sin_iva": 38576.0,
+   "valor_estimado": 77152.0,
+   "cpv": [
+    "24613200",
+    "39225500",
+    "92360000"
+   ],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "PIROTECNIA FERRÁNDEZ, S.L.",
+     "nif_adjudicatario": "B53036059",
+     "importe_sin_iva": 36647.2,
+     "importe_con_iva": 44343.11,
+     "fecha": "2024-11-12",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20067961",
+   "actualizado": "2026-08-08T22:12:22.167+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gqpCVKXZhYTi0Kd8%2Brcp6w%3D%3D",
+   "fuente": "licitaciones",
+   "expediente": "2204/2026",
+   "objeto": "Autorización demanial con destino a la ocupación temporal del domino público para la instalación de sillas en los itinerarios de los desfiles de las fiestas patronales y de Moros y Cristianos anualidad 2026 en la ciudad de Callosa de Segura.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Patrimonial",
+   "procedimiento": "Otros",
+   "presupuesto_sin_iva": 0.0,
+   "valor_estimado": 675.0,
+   "cpv": [
+    "39112000",
+    "39151000"
+   ],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Antonio Miguel Rodríguez Pérez",
+     "nif_adjudicatario": "***1627**",
+     "importe_sin_iva": 675.0,
+     "importe_con_iva": 675.0,
+     "fecha": "2026-08-06",
+     "ofertas_recibidas": 1.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20124744",
+   "actualizado": "2026-07-24T13:09:49.071+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=QA8gy5IJDRhq1DdmE7eaXg%3D%3D",
+   "fuente": "menores",
+   "expediente": "10216/2026",
+   "objeto": "Suministro e instalación de ocho unidades de climatización en los colegios públicos de la localidad.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 13484.0,
+   "valor_estimado": 13484.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Suministros Industriales Callosa, S.L.",
+     "nif_adjudicatario": "B53213294",
+     "importe_sin_iva": 13484.0,
+     "importe_con_iva": 16315.64,
+     "fecha": "2026-06-23",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
   {
    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/19949659",
    "actualizado": "2026-07-24T09:32:02.645+02:00",
@@ -58,6 +1060,42 @@
    ]
   },
   {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20125486",
+   "actualizado": "2026-07-24T08:37:38.380+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eEXY9jbJ5dF4zIRvjBVCSw%3D%3D",
+   "fuente": "menores",
+   "expediente": "3721/2026",
+   "objeto": "Contrato menor para la adquisición de 150 papeleras.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 8542.5,
+   "valor_estimado": 8542.5,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Suministros Industriales Callosa, S.L.",
+     "nif_adjudicatario": "B53213294",
+     "importe_sin_iva": 8542.5,
+     "importe_con_iva": 10336.43,
+     "fecha": "2026-05-07",
+     "ofertas_recibidas": 4.0
+    }
+   ]
+  },
+  {
    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/19806754",
    "actualizado": "2026-07-16T17:16:26.236+02:00",
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=rODpWtzDr7rgL1BHd3qjQA%3D%3D",
@@ -98,35 +1136,6 @@
      "ofertas_recibidas": 2.0
     }
    ]
-  },
-  {
-   "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20067961",
-   "actualizado": "2026-07-16T12:01:43.057+02:00",
-   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gqpCVKXZhYTi0Kd8%2Brcp6w%3D%3D",
-   "fuente": "licitaciones",
-   "expediente": "2204/2026",
-   "objeto": "Autorización demanial con destino a la ocupación temporal del domino público para la instalación de sillas en los itinerarios de los desfiles de las fiestas patronales y de Moros y Cristianos anualidad 2026 en la ciudad de Callosa de Segura.",
-   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
-   "organos_jerarquia": [
-    "Alcaldía del Ayuntamiento de Callosa de Segura",
-    "Callosa de Segura",
-    "Ayuntamientos",
-    "Alicante",
-    "Comunidad Valenciana",
-    "ENTIDADES LOCALES",
-    "Sector Público"
-   ],
-   "nif_organo": "P0304900D",
-   "estado": "En plazo",
-   "tipo": "Patrimonial",
-   "procedimiento": "Otros",
-   "presupuesto_sin_iva": 0.0,
-   "valor_estimado": 675.0,
-   "cpv": [
-    "39112000",
-    "39151000"
-   ],
-   "adjudicaciones": []
   },
   {
    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/19551357",
@@ -821,6 +1830,42 @@
    ]
   },
   {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/19400329",
+   "actualizado": "2026-04-07T12:41:21.336+02:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=wNsLxKspRHQtm4eBPtV6eQ%3D%3D",
+   "fuente": "menores",
+   "expediente": "2939/2026",
+   "objeto": "Servicio realización talleres actividades extraescolares.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 6125.0,
+   "valor_estimado": 6125.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Fundación Museo Didáctico Interactivo de Ciencias de la Vega Baja del Segura de la Comunidad Valenciana",
+     "nif_adjudicatario": "G54605647",
+     "importe_sin_iva": 6125.0,
+     "importe_con_iva": 6125.0,
+     "fecha": "2026-03-31",
+     "ofertas_recibidas": 1.0
+    }
+   ]
+  },
+  {
    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/12491590",
    "actualizado": "2026-04-07T10:03:31.971+02:00",
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dLAUiU%2FDo3ymq21uxhbaVQ%3D%3D",
@@ -1012,6 +2057,78 @@
    ]
   },
   {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/19083807",
+   "actualizado": "2026-02-19T09:58:43.885+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Wj5sVXkf5bNrSd8H4b2soA%3D%3D",
+   "fuente": "menores",
+   "expediente": "16045/2025",
+   "objeto": "Realización de dos campañas de información, difusión y sensibilización sobre la recogida separada de biorresiduos, así como seguimiento del proyecto, una dirigida a la población y otra dirigida a los grandes generadores, en el marco del Plan de Recuperación, Transformación y Resiliencia, financiado por la Unión Europea - Next GenerationEU.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 4116.0,
+   "valor_estimado": 4116.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Víctor Alfonso Royo Llort",
+     "nif_adjudicatario": "**.*19.50*-*",
+     "importe_sin_iva": 4116.0,
+     "importe_con_iva": 4980.36,
+     "fecha": "2025-12-23",
+     "ofertas_recibidas": 1.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/19084031",
+   "actualizado": "2026-02-19T09:23:48.840+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=LoJmxuxzzMVWhbmkna2nXQ%3D%3D",
+   "fuente": "menores",
+   "expediente": "16024/2025",
+   "objeto": "Adquisición de bolsas compostables para la recogida separada de la fracción orgánica generada en el término municipal de Callosa de Segura, en el marco del Plan de Recuperación, Transformación y Resiliencia (PRTR), financiado por la Unión Europea-NextGenerationEU.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 4127.0,
+   "valor_estimado": 4127.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Contelogic S.L.",
+     "nif_adjudicatario": "B44754059",
+     "importe_sin_iva": 4127.0,
+     "importe_con_iva": 4993.67,
+     "fecha": "2025-12-22",
+     "ofertas_recibidas": 1.0
+    }
+   ]
+  },
+  {
    "id": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/18320281",
    "actualizado": "2026-02-04T14:27:31.186+01:00",
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=32mi%2Fx8fcwd%2FR5QFTlaM4A%3D%3D",
@@ -1129,6 +2246,222 @@
      "importe_sin_iva": 53660.25,
      "importe_con_iva": 64928.9,
      "fecha": "2025-12-09",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18799813",
+   "actualizado": "2026-01-08T13:17:22.828+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=jWAdAn09N5Tmnwcj%2BxbdTg%3D%3D",
+   "fuente": "menores",
+   "expediente": "10709/2025",
+   "objeto": "Adquisición de cinco bombas de achique de agua.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 7977.75,
+   "valor_estimado": 7977.75,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Suministros Industriales Callosa, S.L.",
+     "nif_adjudicatario": "B53213294",
+     "importe_sin_iva": 7977.75,
+     "importe_con_iva": 9653.08,
+     "fecha": "2025-09-25",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18799916",
+   "actualizado": "2026-01-08T12:43:48.788+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zRmGNCu%2F2KdrSd8H4b2soA%3D%3D",
+   "fuente": "menores",
+   "expediente": "7483/2025",
+   "objeto": "Ejecución de las obras contenidas en el \"Proyecto reducido de rehabilitación del firme de calle Pio XI, Paseo San Roque, calle Estación Ferrocarril (tramo final) y calle Enrique Tierno Galván (tramo final)\" Plan +CERCA 2023.",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Obras",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 20090.0,
+   "valor_estimado": 20090.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Tizor Hormigones y Asfaltos S.L.",
+     "nif_adjudicatario": "B53167664",
+     "importe_sin_iva": 20090.0,
+     "importe_con_iva": 24308.9,
+     "fecha": "2025-10-01",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18800146",
+   "actualizado": "2026-01-08T11:16:04.996+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=G8%2FRQzS2tknVGIpKDxgsAQ%3D%3D",
+   "fuente": "menores",
+   "expediente": "14902/2025",
+   "objeto": "Adquisición de 100 contenedores (marrones) para la recogida de biorresiduos, para la separación de residuos generados en el término municipal de Callosa de Segura en el marco del Plan de Recuperación, Transformación y Resiliencia (PPTR), financiado por la Unión Europea-Next Generation UE",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 9658.0,
+   "valor_estimado": 9658.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Contelogic S.L.",
+     "nif_adjudicatario": "B44754059",
+     "importe_sin_iva": 9658.0,
+     "importe_con_iva": 11686.18,
+     "fecha": "2025-12-12",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18800323",
+   "actualizado": "2026-01-08T10:22:17.278+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=q028rtX4%2FOVVYjgxA4nMUw%3D%3D",
+   "fuente": "menores",
+   "expediente": "15593/2025",
+   "objeto": "Obras adecuación aula CEIP \"Primo de Rivera\"",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Obras",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 8440.0,
+   "valor_estimado": 8440.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Grupo Subervic Multiservicios, S.L.",
+     "nif_adjudicatario": "B22746135",
+     "importe_sin_iva": 8440.0,
+     "importe_con_iva": 10212.4,
+     "fecha": "2025-12-12",
+     "ofertas_recibidas": 3.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18800405",
+   "actualizado": "2026-01-08T10:02:00.254+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ez0UhHqv2tS5HQrHoP3G5A%3D%3D",
+   "fuente": "menores",
+   "expediente": "14006/2025",
+   "objeto": "Adquisición e instalación de un aparato de aire acondicionado para el espacio donde se presta el Servicio de Mediación de Proximidad (MEDIAPROP)",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Suministros",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 2290.0,
+   "valor_estimado": 2290.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Electrónica Manu S.L.U.",
+     "nif_adjudicatario": "B03948320",
+     "importe_sin_iva": 2290.0,
+     "importe_con_iva": 2770.9,
+     "fecha": "2025-11-18",
+     "ofertas_recibidas": 1.0
+    }
+   ]
+  },
+  {
+   "id": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/18800506",
+   "actualizado": "2026-01-08T09:46:10.213+01:00",
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=D1vdzlPAjyAXhk1FZxEyvw%3D%3D",
+   "fuente": "menores",
+   "expediente": "10900/2025",
+   "objeto": "Servicios de Mediación de Proximidad en la localidad de Callosa de Segura (MEDIAPROP) 2025",
+   "organo": "Alcaldía del Ayuntamiento de Callosa de Segura",
+   "organos_jerarquia": [
+    "Alcaldía del Ayuntamiento de Callosa de Segura",
+    "Callosa de Segura",
+    "Ayuntamientos",
+    "Alicante",
+    "Comunidad Valenciana",
+    "ENTIDADES LOCALES",
+    "Sector Público"
+   ],
+   "nif_organo": "P0304900D",
+   "estado": "Resuelta",
+   "tipo": "Servicios",
+   "procedimiento": "Contrato menor",
+   "presupuesto_sin_iva": 3000.0,
+   "valor_estimado": 3000.0,
+   "cpv": [],
+   "adjudicaciones": [
+    {
+     "lote": null,
+     "adjudicatario": "Ilustre Colegio de Procuradores de Alicante",
+     "nif_adjudicatario": "Q0363005J",
+     "importe_sin_iva": 3000.0,
+     "importe_con_iva": 3630.0,
+     "fecha": "2025-09-29",
      "ofertas_recibidas": 3.0
     }
    ]
