@@ -37,7 +37,7 @@ disp_w = 62; disp_h = 37; disp_t = 5;
 disp_cx = W/2; disp_cy = 101.5;      // módulo de y=83 a y=120
 aa_w = 40.8; aa_h = 30.6;            // área visible (estándar 2" 240x320)
 aa_dx = 0; aa_dy = 0;                // MIDE: desplazamiento del área visible
-disp_pins_side = 1;                  // lado de los pines (1 = dcha, -1 = izda, vista frontal)
+disp_pins_side = -1;                 // pines a la IZQUIERDA (vista frontal): así lo espera la PCB
 
 // ---------------- BOTONES / PLACA PERFORADA ----------------
 sw_h = 6.0;                          // altura total del pulsador 6x6
@@ -53,19 +53,25 @@ dpad_n = [4, 10];  a_n = [22, 12];  b_n = [17, 8];
 sel_n = [9, 2];    start_n = [15, 2];
 menu_n = [2, 19];  opt_n = [23, 19];
 pb_mount_n = [[0,5],[25,5],[0,15],[25,15]];
+extra_mounts = [[5.2, 100]];         // soporte extra de la PCB junto a la pantalla
+// Contorno de la PCB (mismas coordenadas que generar_pcb.py)
+pcb_outline = [[8.8,26],[75.2,26],[75.2,31.4],[81,31.4],[81,115.7],[74.7,115.7],[74.7,121.5],
+               [27.5,121.5],[27.5,112.8],[3,112.8],[3,31.4],[8.8,31.4]];
+pcb_back = pb_z + pb_t;              // cara trasera de la PCB
+hdr_h = 2.5;                         // separador de plástico de los pines
 dpad_arm_w = 8; dpad_len = 24; ab_d = 10;
 pill_l = 11; pill_w = 4.5; pill_rot = 25; small_d = 5;
 
 // ---------------- COMPONENTES ----------------
 holder   = [75.5, 21, 20];   // portapilas 18650 (75x20x17 + celda que sobresale)
 holder_c = [W/2, 3.2 + 21/2];
-dk   = [69, 26, 9];  dk_p = [(W-69)/2, 86];          // DevKit sin pines; USB a la derecha (interno)
+dk   = [69, 26, 4.8]; dk_p = [7.5, 86];               // DevKit pinchado en la PCB (placa + módulo/USB)
 dk_usb = [22, 4.2];
 tp   = [28, 17.5];   tp_p = [wall+0.2, 33];   // TP4056, USB-C hacia la pared izquierda (interna)
 tp_led_x = 11;
-amp  = [19, 18];     amp_p = [37, 32];
+amp  = [18, 19];     amp_p = [31, 62];              // MAX98357A pinchado en la PCB
 sd   = [20, 18];     sd_p = [8, 54];
-spk_d = 28; spk_t = 5; spk_c = [65, 64];
+spk_d = 28; spk_t = 5; spk_c = [65.5, 62];
 // interruptor KCD1-11 en el borde superior
 sw_cut = [13.2, 8.2]; sw_body_d = 9; sw_bezel = [15, 10];
 sw_x = 20; sw_z = 12.5;
@@ -138,6 +144,7 @@ module front_shell() {
                 difference() { outline2d(wall-lip_t); outline2d(wall); }
             for (p = boss_pos) translate([p[0], p[1], front_t-0.01]) cylinder(d=boss_d, h=split_z-front_t);
             for (n = pb_mount_n) translate([g(n)[0], g(n)[1], front_t-0.01]) cylinder(d=5, h=pb_z-front_t);
+            for (q = extra_mounts) translate([q[0], q[1], front_t-0.01]) cylinder(d=4.4, h=pb_z-front_t);
             // marco de la pantalla
             translate([disp_cx, disp_cy, front_t-0.01]) linear_extrude(disp_t-1)
                 difference() {
@@ -154,6 +161,7 @@ module front_shell() {
         translate([0,0,-1]) linear_extrude(front_t+2) btn_shapes(cap_clr);
         for (p = boss_pos) translate([p[0], p[1], 4]) cylinder(d=1.7, h=split_z);
         for (n = pb_mount_n) translate([g(n)[0], g(n)[1], front_t+1]) cylinder(d=1.7, h=pb_z);
+        for (q = extra_mounts) translate([q[0], q[1], front_t+1]) cylinder(d=1.7, h=pb_z);
         // texto grabado (opcional), en la franja de la batería
         if (texto != "")
             translate([W/2, band_len/2 - 1, -0.01]) linear_extrude(0.6)
@@ -186,9 +194,7 @@ module back_shell() {
                     difference() { outline2d(wall-lip_t-tol); outline2d(wall); }
             }
             for (p = boss_pos) translate([p[0], p[1], split_z]) cylinder(d=boss_d, h=T-back_t-split_z+0.01);
-            wall_frame(dk_p, [dk[0], dk[1]], 3, open_side="right");
             wall_frame(tp_p, tp, 3, open_side="left");
-            wall_frame(amp_p, amp, 2.5);
             wall_frame(sd_p, sd, 2.5);
             translate([spk_c[0], spk_c[1], T-back_t-2.5+0.01]) difference() {
                 cylinder(d=spk_d+2*tol+2.4, h=2.5);
@@ -212,7 +218,7 @@ module back_shell() {
         // ventana LED de carga
         translate([tp_p[0] + tp_led_x, tp_p[1] + tp[1]/2, T-back_t-1]) linear_extrude(back_t+2) rrect([2.2, 8], 1);
         // USB del DevKit (para reprogramar)
-        translate([W-wall-1, dk_p[1]+dk[1]/2, T-back_t-1.6-dk_usb[1]/2+0.3]) rotate([0,90,0])
+        translate([W-wall-1, dk_p[1]+dk[1]/2, pcb_back+hdr_h+1.6+1.6]) rotate([0,90,0])
             linear_extrude(wall+2) rrect([dk_usb[1], dk_usb[0]], 1.5);
     }
 }
@@ -270,15 +276,17 @@ module buttons_plate() {
 // =====================================================================
 module components() {
     color("black") translate([disp_cx-disp_w/2, disp_cy-disp_h/2, front_t]) cube([disp_w, disp_h, disp_t]);
-    color("tan") translate([pb_x0, pb_y0, pb_z]) cube([pb_nx*pitch, pb_ny*pitch, pb_t]);
+    color("green") translate([0, 0, pb_z]) linear_extrude(pb_t) polygon(pcb_outline);
     color("dimgray") for (n = [dpad_n+[3,0], dpad_n-[3,0], dpad_n+[0,3], dpad_n-[0,3],
                                a_n, b_n, sel_n, start_n, menu_n, opt_n])
         translate([g(n)[0]-3, g(n)[1]-3, pb_z-sw_h+1.5]) cube([6, 6, sw_h-1.5]);
     // portapilas 18650 con la celda
     color("silver") translate([holder_c[0]-holder[0]/2, holder_c[1]-holder[1]/2, front_t+0.1]) cube(holder);
-    color("royalblue") translate([dk_p[0], dk_p[1], T-back_t-dk[2]]) cube(dk);
+    color("royalblue") translate([dk_p[0], dk_p[1], pcb_back+hdr_h]) cube(dk);
+    color("black") translate([7.5+5, 86, pcb_back]) cube([58, 26, hdr_h]);   // tiras de pines
     color("navy") translate([tp_p[0], tp_p[1], T-back_t-5.5]) cube([tp[0], tp[1], 5.5]);
-    color("purple") translate([amp_p[0], amp_p[1], T-back_t-3]) cube([amp[0], amp[1], 3]);
+    color("purple") translate([amp_p[0], amp_p[1], pcb_back+hdr_h]) cube([amp[0], amp[1], 3]);
+    color("dimgray") translate([56, 29, pcb_back]) cube([12, 10, 5]);     // HT7833 + condensadores
     color("green") translate([sd_p[0], sd_p[1], T-back_t-3.5]) cube([sd[0], sd[1], 3.5]);
     color("gold") translate([spk_c[0], spk_c[1], T-back_t-spk_t]) cylinder(d=spk_d, h=spk_t);
     // interruptor: cuerpo dentro, marco fuera
@@ -320,7 +328,7 @@ mx() {
         color("gainsboro") front_final(); buttons_in_place();
         color("black") translate([disp_cx-disp_w/2, disp_cy-disp_h/2, front_t]) cube([disp_w, disp_h, disp_t]);
         color("silver") translate([holder_c[0]-holder[0]/2, holder_c[1]-holder[1]/2, front_t+0.1]) cube(holder);
-        color("tan", 0.8) translate([pb_x0, pb_y0, pb_z]) cube([pb_nx*pitch, pb_ny*pitch, pb_t]);
+        color("green", 0.8) translate([0, 0, pb_z]) linear_extrude(pb_t) polygon(pcb_outline);
     }
     else if (PIEZA == "explosion") {
         color("whitesmoke") front_final(); components(); buttons_in_place();
