@@ -53,7 +53,7 @@ dpad_n = [4, 10];  a_n = [22, 12];  b_n = [17, 8];
 sel_n = [9, 2];    start_n = [15, 2];
 menu_n = [2, 19];  opt_n = [23, 19];
 pb_mount_n = [[0,5],[25,5],[0,15],[25,15]];
-extra_mounts = [[5.2, 100]];         // soporte extra de la PCB junto a la pantalla
+extra_mounts = [[5.2, 110.2]];         // soporte extra de la PCB junto a la pantalla
 // Contorno de la PCB (mismas coordenadas que generar_pcb.py)
 pcb_outline = [[8.8,26],[75.2,26],[75.2,31.4],[81,31.4],[81,115.7],[74.7,115.7],[74.7,121.5],
                [27.5,121.5],[27.5,112.8],[3,112.8],[3,31.4],[8.8,31.4]];

@@ -53,6 +53,7 @@ def nid(name):
 copper = np.zeros((2, NX, NY), np.int32)       # 0 = libre
 holes = []                                      # (x, y, r) agujeros (bloquean ambas capas)
 pads_by_net = {}
+pad_ref = {}
 
 def stamp(layer_mask, x, y, r, n):
     ci, cj = to_cell(x, y); k = int(math.ceil(r / G))
@@ -75,6 +76,7 @@ for fp in board.GetFootprints():
         r = math.hypot(sx, sy) / 2 if p.GetShape() == pcbnew.PAD_SHAPE_RECT else max(sx, sy) / 2
         n = nid(net); stamp([0, 1], x, y, r, n)
         pads_by_net.setdefault(net, []).append((x, y))
+        pad_ref[(fp.GetReference(), p.GetNumber())] = (x, y)
 
 print("rejilla", NX, NY, "redes", len(pads_by_net))
 
@@ -134,33 +136,54 @@ def net_len(nm):
     pts = pads_by_net[nm]
     xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
     return (max(xs) - min(xs)) + (max(ys) - min(ys))
-order = sorted([n for n in pads_by_net if len(pads_by_net[n]) > 1 and n != "GND"], key=net_len)
+# masa prioritaria: pads de GND de módulos/conectores unidos al DevKit antes que las señales
+GND_PRI = [("U1_J3", "1"), ("U1_J1", "22"), ("U1_J3", "21"), ("J2", "6"), ("J1", "1"), ("J3", "6"), ("J4", "2")]
+pads_by_net["GND_PRI"] = [pad_ref[k] for k in GND_PRI if k in pad_ref]
+net_ids["GND_PRI"] = net_ids["GND"]
+PRIO = ["GND_PRI", "+3V3", "VBAT", "+5V"]
+order = PRIO + sorted([n for n in pads_by_net if len(pads_by_net[n]) > 1 and n not in ["GND"] + PRIO], key=net_len)
 order.append("GND")
 
-results = {}
-failed = []
-for nm in order:
-    n = net_ids[nm]; half = (W_PWR if nm in POWER else W_SIG) / 2
-    blk, vblk = blocked_for(n, half)
-    pins = [to_cell(x, y) for x, y in pads_by_net[nm]]
-    # orden de pines: empezar por el primero y conectar el más cercano al árbol
-    tree = [(L, pins[0][0], pins[0][1]) for L in (0, 1)]
-    remaining = pins[1:]
-    paths = []
-    while remaining:
-        tg = [(L, a, b) for a, b in remaining for L in (0, 1)]
-        # para cada pin, liberar su propia celda (es cobre de la misma red)
-        path = astar(tree, tg, blk, vblk)
-        if path is None:
-            failed.append(nm); break
-        paths.append(path)
-        end = (path[-1][1], path[-1][2])
-        remaining = [p for p in remaining if p != end]
-        tree += path + [(1 - path[-1][0], end[0], end[1])]
-    for pth in paths: stamp_path(pth, n, half)
-    results[nm] = (paths, half)
-    print("%-12s pines=%2d tramos=%d %s" % (nm, len(pins), len(paths), "FALLO" if nm in failed else ""))
-    sys.stdout.flush()
+base_copper = copper.copy()
+
+def route_all(order):
+    global copper
+    copper = base_copper.copy()
+    results = {}; failed = []
+    for nm in order:
+        n = net_ids[nm]; half = (W_PWR if nm in POWER or nm == 'GND_PRI' else W_SIG) / 2
+        blk, vblk = blocked_for(n, half)
+        pins = [to_cell(x, y) for x, y in pads_by_net[nm]]
+        tree = [(L, pins[0][0], pins[0][1]) for L in (0, 1)]
+        remaining = pins[1:]
+        if nm == "GND" and "GND_PRI" in results:
+            pri = [to_cell(x, y) for x, y in pads_by_net["GND_PRI"]]
+            tree = [(L, a, b) for a, b in pri for L in (0, 1)]
+            for pth in results["GND_PRI"][0]: tree += pth
+            remaining = [q for q in pins if q not in pri]
+        paths = []
+        while remaining:
+            tg = [(L, a, b) for a, b in remaining for L in (0, 1)]
+            path = astar(tree, tg, blk, vblk)
+            if path is None:
+                failed.append(nm); break
+            paths.append(path)
+            end = (path[-1][1], path[-1][2])
+            remaining = [p for p in remaining if p != end]
+            tree += path + [(1 - path[-1][0], end[0], end[1])]
+        for pth in paths: stamp_path(pth, n, half)
+        results[nm] = (paths, half)
+        print("%-12s pines=%2d tramos=%d %s" % (nm, len(pins), len(paths), ("(el resto lo unen los planos de GND)" if nm == "GND" else "FALLO") if nm in failed else ""))
+        sys.stdout.flush()
+    return results, failed
+
+# reintentos: las redes que fallan pasan al principio de la cola
+for intento in range(5):
+    print("--- intento", intento + 1)
+    results, failed = route_all(order)
+    bad = [f for f in failed if f != "GND"]
+    if not bad: break
+    order = ["GND_PRI"] + bad + [n for n in order if n not in bad and n != "GND_PRI"]
 
 # ---------- volcar a KiCad ----------
 def simplify(path):
@@ -187,7 +210,7 @@ def simplify(path):
 
 nets = board.GetNetsByName()
 for nm, (paths, half) in results.items():
-    netinfo = nets[nm]
+    netinfo = nets['GND' if nm == 'GND_PRI' else nm]
     for pth in paths:
         runs, vias = simplify(pth)
         for pts in runs:
@@ -211,6 +234,7 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
     z.SetLayer(layer); z.SetNet(nets["GND"])
     z.SetLocalClearance(pcbnew.FromMM(0.3)); z.SetMinThickness(pcbnew.FromMM(0.25))
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+    z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     z.SetThermalReliefGap(pcbnew.FromMM(0.3)); z.SetThermalReliefSpokeWidth(pcbnew.FromMM(0.4))
     ol = z.Outline(); ol.NewOutline()
     for (x, y) in [(X0, Y0), (X0 + NX*G, Y0), (X0 + NX*G, Y0 + NY*G), (X0, Y0 + NY*G)]:
@@ -219,5 +243,5 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 
 pcbnew.SaveBoard(DST, board)
-print("FALLIDAS:", failed)
+print("sin rutear por pista:", failed, "(GND se completa con planos y vías de costura)")
 print("guardado", DST)

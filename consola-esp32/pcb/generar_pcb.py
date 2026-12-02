@@ -67,6 +67,7 @@ def load(lib, name, ref, x, y, rot=0, pads={}, side_back=False):
         if p.GetNumber() in pads: p.SetNet(net(pads[p.GetNumber()]))
     board.Add(f)
     if side_back: f.Flip(f.GetPosition(), False)
+    f.Reference().SetVisible(False); f.Value().SetVisible(False)
     return f
 
 def header(ref, pins, x, y, dx, dy, labels=None, side_back=False, lab_off=(0, 2.2), lab_angle=0):
@@ -108,16 +109,17 @@ x_p1 = DK_PIN22_X - 21*2.54
 header("U1_J1", J1, x_p1, DK_CY + DK_ROW_SPACING/2, 2.54, 0, J1_LBL, True, (0, -2.0), 90)
 header("U1_J3", J3, x_p1, DK_CY - DK_ROW_SPACING/2, 2.54, 0, J3_LBL, True, (0, 2.0), 90)
 text("ESP32-S3-DevKitC-1 (por detras, modulo hacia fuera)", 42, DK_CY, pcbnew.B_SilkS, 1.2)
-text("USB ->", 70, DK_CY - 4, pcbnew.B_SilkS, 1.2)
+text("USB (este lado)", 66, DK_CY - 4, pcbnew.B_SilkS, 1.2)
 
 # =====================================================================
-#  Pantalla GMT020-02M-7P: pines a la IZQUIERDA (vista frontal)
+#  Pantalla GMT020-02M-7P: se conecta con 7 cables cortos a esta fila de pads
+#  (borde izquierdo, fuera del DevKit para poder soldar por detrás)
 # =====================================================================
 LCD = ["GND", "+3V3", "SPI_SCK", "SPI_MOSI", "LCD_RST", "LCD_DC", "LCD_CS"]
 LCD_LBL = ["GND", "VCC", "SCL", "SDA", "RES", "DC", "CS"]
-LCD_X, LCD_Y0 = 13.0, 101.5 + 3*2.54
-header("J1", LCD, LCD_X, LCD_Y0, 0, -2.54, LCD_LBL, False, (3.2, 0))
-text("PANTALLA", LCD_X + 6, LCD_Y0 + 3, pcbnew.F_SilkS, 1.0)
+LCD_X, LCD_Y0 = 5.2, 104.0
+header("J1", LCD, LCD_X, LCD_Y0, 0, -2.54, LCD_LBL, True, (2.9, 0))
+text("PANTALLA", LCD_X + 3, LCD_Y0 + 2.6, pcbnew.B_SilkS, 0.9)
 
 # =====================================================================
 #  Botones 6x6 (cara delantera). Centros iguales que en la carcasa.
@@ -142,14 +144,14 @@ for ref, (n, sig) in BTNS.items():
 AMP = ["I2S_LRC", "I2S_BCLK", "I2S_DIN", None, None, "GND", "VBAT"]
 AMP_LBL = ["LRC", "BCLK", "DIN", "GAIN", "SD", "GND", "VIN"]
 header("J2", AMP, 33.0, 80.5, 2.54, 0, AMP_LBL, True, (0, -2.2), 90)
-text("MAX98357A", 40.6, 77.0, pcbnew.B_SilkS, 1.0)
+text("MAX98357A", 40.6, 74.6, pcbnew.B_SilkS, 1.0)
 
 # =====================================================================
 #  microSD (módulo suelto, con cables) y alimentación
 # =====================================================================
 SDP = ["SD_CS", "SPI_SCK", "SPI_MOSI", "SPI_MISO", "+3V3", "GND"]
 SD_LBL = ["CS", "SCK", "MOSI", "MISO", "3V3", "GND"]
-header("J3", SDP, 5.6, 57.2, 0, -2.54, SD_LBL, False, (2.6, 0))
+header("J3", SDP, 5.6, 57.2, 0, -2.54, SD_LBL, True, (2.8, 0))
 text("SD", 5.6, 60.3, pcbnew.F_SilkS, 1.0)
 
 header("J4", ["VBAT", "GND"], 12.5, 30.0, 2.54, 0, ["BAT+", "GND"], False, (0, 2.0))
@@ -159,27 +161,27 @@ text("desde interruptor/TP4056", 20.0, 27.6, pcbnew.B_SilkS, 0.8)
 #  Regulador opcional HT7833 (TO-92) + condensadores, o puente JP1
 # =====================================================================
 load("Package_TO_SOT_THT", "TO-92_Inline", "U2", 58.7, 31.5, 0, {"1": "GND", "2": "VBAT", "3": "+3V3"}, True)
-text("HT7833 (GND-VIN-VOUT) opcional", 61, 27.4, pcbnew.B_SilkS, 0.8)
+text("U2 HT7833 opcional", 63.5, 39.0, pcbnew.B_SilkS, 0.8)
 load("Capacitor_THT", "C_Disc_D3.0mm_W1.6mm_P2.50mm", "C1", 56.5, 36.5, 0, {"1": "VBAT", "2": "GND"}, True)
 load("Capacitor_THT", "C_Disc_D3.0mm_W1.6mm_P2.50mm", "C2", 62.5, 36.5, 0, {"1": "+3V3", "2": "GND"}, True)
 header("JP1", ["VBAT", "+5V"], 56.0, 41.0, 2.54, 0, None)
-text("JP1: puentear si NO se usa HT7833", 60, 43.6, pcbnew.B_SilkS, 0.8)
+text("JP1: puentear si no hay U2", 63.0, 44.2, pcbnew.B_SilkS, 0.8)
 
 # divisor de batería 100k/100k
 load("Resistor_THT", "R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal", "R1", 65.5, 29.5, 0,
      {"1": "VBAT", "2": "VBAT_ADC"}, True)
 load("Resistor_THT", "R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal", "R2", 64.0, 34.0, 0,
      {"1": "VBAT_ADC", "2": "GND"}, True)
-text("R1,R2 = 100k", 69, 25.0 + 7.4, pcbnew.B_SilkS, 0.8)
+text("R1 R2 100k", 69.3, 37.2, pcbnew.B_SilkS, 0.8)
 
 # =====================================================================
 #  Taladros de montaje M2 (coinciden con las columnas de la carcasa)
 # =====================================================================
-for i, (x, y) in enumerate([g(0, 5), g(25, 5), g(0, 15), g(25, 15), (5.2, 100.0)]):
+for i, (x, y) in enumerate([g(0, 5), g(25, 5), g(0, 15), g(25, 15), (5.2, 110.2)]):
     load("MountingHole", "MountingHole_2.2mm_M2", "H%d" % (i+1), x, y)
 
 # títulos
-text("Consola ESP32-S3  v1", 42, 23.0 + 7.5, pcbnew.F_SilkS, 1.2)
+text("Consola ESP32-S3 v1", 42, 66.5, pcbnew.F_SilkS, 1.0)
 
 pcbnew.SaveBoard(OUT, board)
 print("OK", OUT, "redes:", len(nets))

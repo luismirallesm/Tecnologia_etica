@@ -1,5 +1,7 @@
 # Consola portátil ESP32-S3 (versión compacta con 18650)
 
+> **Nuevo:** hay una **placa base (PCB)** lista para pedir a PCBWay/JLCPCB, que sustituye a la placa perforada y a casi todo el cableado. Las instrucciones están en [`pcb/README.md`](pcb/README.md).
+
 Consola portátil con **ESP32-S3**, pantalla **TFT 2" GMT020-02M-7P (ST7789, 240×320, con CS)**, batería **18650** y firmware **Retro-Go**.
 
 **Medidas:** 84 × 125 × 21 mm (25 mm en la empuñadura inferior, donde va la batería).
@@ -16,7 +18,7 @@ Consola portátil con **ESP32-S3**, pantalla **TFT 2" GMT020-02M-7P (ST7789, 240
 | Batería 18650 + portapilas | Portapilas de 75 × 20 × 17 mm |
 | Interruptor KCD1-11 | Marco de 15 × 10 mm, cuerpo de 13 × 8 × 9 mm |
 | 10 pulsadores 6×6 | De 6 mm de alto |
-| Placa perforada y cables | Trozo de **26 × 21 agujeros** |
+| Placa perforada y cables | Trozo de **26 × 21 agujeros** (o la PCB de `pcb/`) |
 
 ### Lo que falta comprar
 | Componente | Notas | Precio aprox. |
